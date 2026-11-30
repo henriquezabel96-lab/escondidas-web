@@ -1,7 +1,7 @@
 // Hoteles: listado con filtro por zona y ficha de cada resort
 import { sitio, hoteles, zonas } from '../contenido/datos.mjs';
 import { pagina, migas } from './base.mjs';
-import { esc, icono, foto, fotoUrl, botonWa, ph, usd, hay, BORRADOR } from './ui.mjs';
+import { esc, icono, foto, fotoUrl, botonWa, ph, usd, rd, hay, BORRADOR } from './ui.mjs';
 import { cabeza, cierre, credito, tarjetaHotel, formInicio, campo, contador, panelEnviado } from './componentes.mjs';
 
 function beneficios() {
@@ -39,6 +39,22 @@ export function formHotel({ hotel = '', titulo = 'Cotiza este hotel', id = 'coti
   </form>`;
 }
 
+// Precios de la oferta. `moneda: 'RD$'` para tarifas en pesos (por defecto US$).
+// Con `columnas` (p. ej. ['Doble', 'Sencilla']) cada fila es [fechas, valor1, valor2, venceFila?] y sale como tabla;
+// si la fila trae `venceFila` (AAAA-MM-DD), esa fila se esconde sola cuando pasa la fecha.
+function preciosOferta(o) {
+  const m = (v) => (o.moneda === 'RD$' ? rd(v) : usd(v));
+  if (!o.columnas) return `<div class="oferta-precios">${o.precios.map(([n, v]) => `<div><span>${esc(n)}</span><strong>${m(v)}</strong></div>`).join('')}</div>`;
+  const n = o.columnas.length;
+  return `<table class="tabla-precios">
+        <caption class="sr">${esc(o.unidad || 'Precios')}</caption>
+        <thead><tr><th scope="col">Fechas</th>${o.columnas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${o.precios
+          .map((f) => `<tr${f[n + 1] ? ` data-vence="${f[n + 1]}"` : ''}><th scope="row">${esc(f[0])}</th>${f.slice(1, n + 1).map((v) => `<td>${m(v)}</td>`).join('')}</tr>`)
+          .join('')}</tbody>
+      </table>`;
+}
+
 // Oferta del flyer: precios, condiciones y el flyer completo. Se esconde sola al vencer.
 function seccionOferta(h) {
   const o = h.oferta;
@@ -53,7 +69,7 @@ function seccionOferta(h) {
     </figure>
     <div class="oferta-hotel__txt">
       <h2 class="t-seccion" id="oferta-t">${esc(o.titulo)}</h2>
-      <div class="oferta-precios">${o.precios.map(([n, v]) => `<div><span>${esc(n)}</span><strong>${usd(v)}</strong></div>`).join('')}</div>
+      ${preciosOferta(o)}
       ${o.unidad ? `<p class="credito">${esc(o.unidad)}</p>` : ''}
       <ul class="lista-check">${[o.vigencia, ...o.condiciones].filter(Boolean).map((c) => `<li>${icono('check')}<span>${esc(c)}</span></li>`).join('')}</ul>
       <p class="credito">Oferta válida hasta el ${fin} o hasta agotar disponibilidad. Te confirmamos el total por WhatsApp antes de pagar.</p>
@@ -109,7 +125,7 @@ ${cierre()}`;
   return pagina({
     ruta: '/hoteles/',
     titulo: 'Hoteles y resorts todo incluido',
-    descripcion: 'Ofertas de resorts todo incluido en Punta Cana, Bávaro y Puerto Plata. Cotiza con tus fechas y paga en cuotas con Escondidas Multiservices.',
+    descripcion: 'Ofertas de resorts en Punta Cana, Bávaro, Bayahíbe y Puerto Plata. Cotiza con tus fechas y paga en cuotas con Escondidas Multiservices.',
     cuerpo,
     og: '/img/og/hoteles.jpg',
     jsonld: [m.ld],

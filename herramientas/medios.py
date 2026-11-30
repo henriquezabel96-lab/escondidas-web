@@ -91,6 +91,29 @@ FUENTES = {
     'hotel-viva-tangerine': (UP + '49567753-image.jpg', None, (0, .12, 1, .50), False),
     'hotel-viva-dominicus': (UP + '7534b0b4-image.jpg', None, (0, .12, 1, .50), False),
     'hotel-viva-miches': (UP + 'e7f67085-image.jpg', None, (0, .12, 1, .50), False),
+    # Ofertas del 30 nov 2026: diciembre (mayorista de la brújula) y Princess de mercado local.
+    # Las tarjetas son recortes limpios de cada flyer, ampliados x4 con Real-ESRGAN (realesr-general-x4v3)
+    # y bajados a 960x720 (ver /home/claude/ofertas/tarjetas.py). Los Princess traen corregido el 'DR$' -> 'RD$'.
+    'flyer-select-sosua': (UP + '1f0f48f6-image.jpg', None, None, False),
+    'flyer-ocean-blue-especial': (UP + '31c07445-image.jpg', None, None, False),
+    'flyer-whala-bavaro': (UP + 'd4dc8e5a-image.jpg', None, None, False),
+    'flyer-moon-palace-grand': (UP + 'a48ae160-image.jpg', None, None, False),
+    'flyer-hm-alma': (UP + 'adb2aad4-image.jpg', None, None, False),
+    'flyer-sunscape-dominicus': (UP + '35f4bbcc-image.jpg', None, None, False),
+    'flyer-hyatt-vivid': (UP + '5e56214d-image.jpg', None, None, False),
+    'flyer-caribe-tropical': (ENT + 'flyer-caribe-tropical.jpg', None, None, False),
+    'flyer-punta-cana-princess': (ENT + 'flyer-punta-cana-princess.jpg', None, None, False),
+    'flyer-princess-family': (ENT + 'flyer-princess-family.jpg', None, None, False),
+    'hotel-select-sosua': (ENT + 'hotel-select-sosua.png', None, None, False),
+    'hotel-ocean-blue-especial': (ENT + 'hotel-ocean-blue-especial.png', None, None, False),
+    'hotel-whala-bavaro': (ENT + 'hotel-whala-bavaro.png', None, None, False),
+    'hotel-moon-palace-grand': (ENT + 'hotel-moon-palace-grand.png', None, None, False),
+    'hotel-hm-alma': (ENT + 'hotel-hm-alma.png', None, None, False),
+    'hotel-sunscape-dominicus': (ENT + 'hotel-sunscape-dominicus.png', None, None, False),
+    'hotel-hyatt-vivid': (ENT + 'hotel-hyatt-vivid.png', None, None, False),
+    'hotel-caribe-tropical': (ENT + 'hotel-caribe-tropical.png', None, None, False),
+    'hotel-punta-cana-princess': (ENT + 'hotel-punta-cana-princess.png', None, None, False),
+    'hotel-princess-family': (ENT + 'hotel-princess-family.png', None, None, False),
     'flyer-cayo-arena': (UP + 'c5fc5f18-image.jpg', None, None, False),
     'flyer-montecristi': (UP + '1034effe-image.jpg', None, None, False),
     'flyer-el-dorado': (UP + '56426480-image.jpg', None, None, False),
@@ -147,7 +170,9 @@ def main():
         for a in anchos:
             alto = round(h * a / w)
             v = im if a == w else im.resize((a, alto), Image.LANCZOS)
-            v.save(os.path.join(SALIDA, f'{slug}-{a}.webp'), 'WEBP', quality=74, method=6)
+            # los flyers llevan precios y letra pequeña: más calidad para que el texto no se ensucie
+            q = 88 if slug.startswith('flyer-') else 74
+            v.save(os.path.join(SALIDA, f'{slug}-{a}.webp'), 'WEBP', quality=q, method=6)
         manifest[slug] = {'w': w, 'h': h, 'anchos': anchos, 'color': color_medio(im)}
         print(slug, w, h, anchos)
     ruta = os.path.join(SALIDA, 'manifest.json')

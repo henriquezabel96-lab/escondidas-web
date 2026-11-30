@@ -176,12 +176,20 @@
   function filtros() {
     $$('[data-filtro-grupo]').forEach(function (g) {
       var botones = $$('[data-filtro]', g), items = $$('[data-zona]', g), aviso = $('[data-filtro-estado]', g);
+      // las tarjetas de ofertas vencidas (marcadas por vencimientos) no cuentan ni vuelven a aparecer
+      var vigentes = items.filter(function (it) { return !it.hasAttribute('data-vencido'); });
+      botones.forEach(function (b) {
+        var z = b.getAttribute('data-filtro'), c = $('small', b);
+        var total = vigentes.filter(function (it) { return z === 'todas' || it.getAttribute('data-zona') === z; }).length;
+        if (c) c.textContent = total;
+        if (z !== 'todas' && !total) b.hidden = true;
+      });
       botones.forEach(function (b) {
         b.addEventListener('click', function () {
           var z = b.getAttribute('data-filtro'), n = 0;
           botones.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
           items.forEach(function (it) {
-            var ok = z === 'todas' || it.getAttribute('data-zona') === z;
+            var ok = !it.hasAttribute('data-vencido') && (z === 'todas' || it.getAttribute('data-zona') === z);
             it.hidden = !ok;
             if (ok) n++;
           });
@@ -655,6 +663,7 @@
     $$('[data-vence]').forEach(function (el) {
       if (hoy <= el.getAttribute('data-vence')) return;
       el.hidden = true;
+      el.setAttribute('data-vencido', '');
       // lo que se muestra en su lugar (un hermano con data-vencida)
       var alt = el.nextElementSibling;
       if (alt && alt.hasAttribute('data-vencida')) alt.hidden = false;

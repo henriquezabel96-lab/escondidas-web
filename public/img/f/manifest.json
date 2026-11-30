@@ -632,5 +632,205 @@
    1280
   ],
   "color": "#737d88"
+ },
+ "flyer-select-sosua": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#98988e"
+ },
+ "flyer-ocean-blue-especial": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#84848b"
+ },
+ "flyer-whala-bavaro": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#9c9c9a"
+ },
+ "flyer-moon-palace-grand": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#9ea49c"
+ },
+ "flyer-hm-alma": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#979b94"
+ },
+ "flyer-sunscape-dominicus": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#9faea7"
+ },
+ "flyer-hyatt-vivid": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#93938c"
+ },
+ "flyer-caribe-tropical": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#a59b97"
+ },
+ "flyer-punta-cana-princess": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#9b9a9d"
+ },
+ "flyer-princess-family": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#959193"
+ },
+ "hotel-select-sosua": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#40423b"
+ },
+ "hotel-ocean-blue-especial": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#5f6876"
+ },
+ "hotel-whala-bavaro": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#5e5b54"
+ },
+ "hotel-moon-palace-grand": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#767665"
+ },
+ "hotel-hm-alma": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#646159"
+ },
+ "hotel-sunscape-dominicus": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#5b7b68"
+ },
+ "hotel-hyatt-vivid": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#56483b"
+ },
+ "hotel-caribe-tropical": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#91877f"
+ },
+ "hotel-punta-cana-princess": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#808d93"
+ },
+ "hotel-princess-family": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#5c5b5f"
  }
 }

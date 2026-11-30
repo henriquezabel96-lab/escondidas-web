@@ -4,7 +4,7 @@ El sitio está en versión final (`borrador: false` en `contenido/datos.mjs`) y 
 https://escondidasmultiservices.com. Para revisar con los recuadros punteados de datos
 pendientes: `BORRADOR=1 node build.mjs`.
 
-Última revisión: 26 de noviembre de 2026.
+Última revisión: 30 de noviembre de 2026.
 
 ---
 
@@ -31,6 +31,16 @@ Hoy solo se ve el flyer. Se van completando poco a poco, una por una, según Ped
 - [ ] Tierra Tropical: fecha exacta y precio
 - [ ] Agregar sus filas a la pestaña "salidas" de la hoja (ids: ballenas-cayo-levantado, cayo-arena, montecristi, tierra-tropical, el-dorado-park)
 
+### Ofertas de hotel (cambiadas el 30 nov)
+Hay 12: 7 de fecha fija en diciembre, las 2 de Puerto Plata hasta el 23 dic y 3 Princess hasta el 28 mar.
+Cada tarjeta se esconde sola al vencer (y el filtro por zona ya no la vuelve a mostrar). Al quitar una oferta
+de `hoteles`, su slug va a `hotelesRetirados` en `contenido/datos.mjs` para que el enlace lleve a /hoteles/.
+- [ ] Princess (mercado local): el flyer dice "precio por persona" pero no "por noche". Confirmar con el mayorista;
+      si es por noche, agregar "por noche" en `unidad` y en el `resumen` de los tres
+- [ ] 1 de febrero: cambiar el "Desde" de los tres Princess (el precio de enero deja de aplicar)
+- [ ] 5 y 12 de diciembre: ya no quedarán las ofertas de fecha fija; subir las de la semana
+- Los flyers Princess traían "DR$" en la primera fila; en la web salen corregidos a "RD$"
+
 ### Excursión Macao (17 de enero)
 - [ ] Hora aproximada de regreso
 - [ ] Niños: completar la frase "En caso de llevar…" (precio o condición)
@@ -43,7 +53,7 @@ Hoy solo se ve el flyer. Se van completando poco a poco, una por una, según Ped
 - [ ] Fotos reales de la Cueva Taína y de la casa típica. Son las dos últimas imágenes hechas con IA, marcadas como "ilustrativa"
 - [ ] Video original del grupo frente a los buggies: el del Drive pesa 1.4 MB y se ve borroso en pantalla grande
 - [ ] Autor y licencia de la foto del acantilado de Playa Macao (Wikimedia). Es la única que queda sin crédito confirmado y en uso
-- [ ] Confirmar permiso de la foto aérea de Hard Rock (o cambiarla por una del mayorista)
+- [ ] Confirmar permiso de la foto aérea de Hard Rock (o cambiarla por una del mayorista). La oferta ya no está, pero la foto sigue en el mosaico del inicio
 - [ ] Confirmar que las personas que salen en las fotos de Macao aceptan aparecer en la web
 - [x] Fotos reales de Macao: grupo, brindis y amigas en el buggy, en la portada y en la excursión (26 nov)
 - [x] Foto propia de la Basílica de Higüey, con cielo azul (26 nov)

@@ -968,6 +968,19 @@ html:not(.js) .filtros { display: none; }
 .oferta-precios div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 1.2rem; border-radius: 1rem; background: var(--bruma); }
 .oferta-precios span { font-size: 1.05rem; color: var(--texto-2); }
 .oferta-precios strong { font-size: 2rem; font-stretch: 72%; font-weight: 820; line-height: 1; }
+.tabla-precios { width: 100%; border-collapse: separate; border-spacing: 0 .5rem; margin-top: -.5rem; }
+.tabla-precios thead th { font-size: .82rem; font-weight: 620; color: var(--texto-2); text-align: right; padding: 0 1.2rem 0; }
+.tabla-precios thead th:first-child { text-align: left; }
+.tabla-precios tbody th, .tabla-precios td { background: var(--bruma); padding: .85rem 1.2rem; vertical-align: middle; }
+.tabla-precios tbody th { text-align: left; font-weight: 400; font-size: 1rem; line-height: 1.3; color: var(--texto-2); border-radius: 1rem 0 0 1rem; }
+.tabla-precios td { text-align: right; font-size: 1.6rem; font-stretch: 72%; font-weight: 820; line-height: 1; white-space: nowrap; }
+.tabla-precios td:last-child { border-radius: 0 1rem 1rem 0; }
+@media (max-width: 30rem) {
+  .tabla-precios tbody th, .tabla-precios td { padding: .75rem .65rem; }
+  .tabla-precios thead th { padding: 0 .65rem; }
+  .tabla-precios tbody th { font-size: .9rem; }
+  .tabla-precios td { font-size: 1.3rem; }
+}
 @media (min-width: 900px) { .oferta-hotel { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); } }
 
 /* ── Movimiento ───────────────────────────────────────────────────────────────

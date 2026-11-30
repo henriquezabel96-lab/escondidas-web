@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitio, excursiones, hoteles, cruceros, secciones } from './contenido/datos.mjs';
+import { sitio, excursiones, hoteles, hotelesRetirados, cruceros, secciones } from './contenido/datos.mjs';
 import { sprite, BORRADOR, visible } from './plantillas/ui.mjs';
 import { inicio } from './plantillas/pag-inicio.mjs';
 import { listado as excursionesListado, detalle as excursionDetalle, ficha as excursionFicha, ics } from './plantillas/pag-excursiones.mjs';
@@ -35,6 +35,8 @@ for (const e of excursiones.filter(visible)) {
   if (e.fecha) fs.writeFileSync(path.join(DIST, `excursiones/${e.slug}/${e.slug}.ics`), ics(e));
 }
 escribir('/reservar/', reservar(), { prioridad: '0.8' });
+const choque = hotelesRetirados.filter((r) => hoteles.some((h) => h.slug === r));
+if (choque.length) throw new Error(`Hoteles retirados que siguen publicados: ${choque.join(', ')}`);
 escribir('/hoteles/', hotelesListado(), { prioridad: '0.8' });
 for (const h of hoteles) escribir(`/hoteles/${h.slug}/`, hotelFicha(h), { prioridad: '0.7' });
 if (secciones.paquetes) escribir('/paquetes/', paginaPaquetes(), { prioridad: '0.7' });
@@ -76,6 +78,9 @@ fs.writeFileSync(
 /whatsapp             https://wa.me/${sitio.whatsapp[0].numero}   302
 /ig                   ${ig}   302
 /instagram            ${ig}   302
+${hotelesRetirados.length ? `
+# Ofertas de hotel que ya terminaron: el enlace lleva a la lista de hoteles
+${hotelesRetirados.map((r) => `/hoteles/${r}/   /hoteles/   302\n/hoteles/${r}    /hoteles/   302`).join('\n')}` : ''}
 ${secciones.cruceros ? '' : `
 # Secciones apagadas: los enlaces ya compartidos no se caen
 /cruceros             /contacto/                   302
