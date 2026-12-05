@@ -643,7 +643,7 @@
 
   /* ── Botón flotante de WhatsApp: en el inicio aparece después de la portada ── */
   function flotante() {
-    var b = $('.flotante'), portada = $('.hero') || $('.portada');
+    var b = $('.flotante'), portada = $('.portada');
     if (!b || !portada || !('IntersectionObserver' in window)) { if (b) b.classList.add('visible'); return; }
     new IntersectionObserver(function (e) { b.classList.toggle('visible', !e[0].isIntersecting); }, { threshold: 0.15 }).observe(portada);
   }
@@ -716,45 +716,7 @@
     els.forEach(function (el) { el.classList.add('revela'); io.observe(el); });
   }
 
-  /* ── Movimiento del diseño: tarjetas, panel y pasos aparecen al llegar ──── */
-  function aparecer() {
-    var grupos = $$('[data-revelar-grupo]'), paneles = $$('[data-revelar-panel]');
-    var todo = function () {
-      grupos.forEach(function (g) { Array.prototype.forEach.call(g.children, function (c) { c.classList.add('is-visible'); }); });
-      paneles.forEach(function (p) { $$('.destination-photo-wrap, .destination-copy', p).forEach(function (x) { x.classList.add('is-visible'); }); });
-    };
-    if (reducido || !('IntersectionObserver' in window)) { todo(); return; }
-    try {
-      var io = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var t = e.target;
-          io.unobserve(t);
-          if (t.hasAttribute('data-revelar-grupo')) {
-            var paso = t.classList.contains('steps-grid') ? 150 : 90;
-            Array.prototype.forEach.call(t.children, function (c, i) { setTimeout(function () { c.classList.add('is-visible'); }, i * paso); });
-          } else {
-            $$('.destination-photo-wrap, .destination-copy', t).forEach(function (x) { x.classList.add('is-visible'); });
-          }
-        });
-      }, { threshold: 0.15 });
-      grupos.concat(paneles).forEach(function (el) { io.observe(el); });
-    } catch (e) { todo(); }
-    var sec = $('.contact-section'), fondo = sec && $('.contact-bg', sec);
-    if (!sec || !fondo) return;
-    var pendiente = false;
-    window.addEventListener('scroll', function () {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(function () {
-        var r = sec.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < window.innerHeight) fondo.style.transform = 'translateY(' + (r.top * 0.15).toFixed(1) + 'px)';
-        pendiente = false;
-      });
-    }, { passive: true });
-  }
-
   /* ── Arranque ──────────────────────────────────────────────────────────── */
-  [vencimientos, cabecera, menu, aviso, flotante, videoPortada, tablero, imagenes, aparecer, cuentas, carruseles, filtros, contadores, calculadoras, formularios, copiarYCompartir, barraReserva, hoja]
+  [vencimientos, cabecera, menu, aviso, flotante, videoPortada, tablero, imagenes, revelar, cuentas, carruseles, filtros, contadores, calculadoras, formularios, copiarYCompartir, barraReserva, hoja]
     .forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } });
 })();

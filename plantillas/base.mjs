@@ -17,80 +17,94 @@ export const NAV = [
 
 const activo = (ruta, href) => (href !== '/' && ruta.startsWith(href) ? ' aria-current="page"' : '');
 
-// Íconos del diseño (trazo fino, como en la propuesta de Juice)
-export const SVG = {
-  flecha: '<svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-  avion: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>',
-  mas: '<svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
-  tel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-  enviar: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
-};
+function marca(clase = '') {
+  return `<a class="marca ${clase}" href="/" aria-label="${esc(sitio.nombre)}, ir al inicio">
+    <img class="marca__emblema" src="/img/marca/emblema.svg" width="44" height="44" alt="">
+    <span class="marca__texto" aria-hidden="true"><span class="marca__nombre">Escondidas</span><span class="marca__sub">Multiservices</span></span>
+  </a>`;
+}
 
 function cabecera(ruta) {
   return `<header class="cab" data-cab>
-  <nav class="nav-pill" aria-label="Principal">
-    <a href="/" class="nav-brand" aria-label="${esc(sitio.nombre)}, ir al inicio">
-      <img class="nav-logo" src="/icon-192.png" width="34" height="34" alt="">
-      <span class="nav-brand-name">Escondidas</span>
-    </a>
-    <div class="nav-links">${NAV.map((n) => `<a href="${n.href}" class="nav-link"${activo(ruta, n.href)}>${n.texto}</a>`).join('')}</div>
-    <div class="nav-actions"><a href="/reservar/" class="btn-pill btn-slate">Reservar</a></div>
+  <div class="cab__barra">
+    ${marca()}
+    <nav class="cab__nav" aria-label="Principal">
+      <ul>${NAV.map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}</ul>
+    </nav>
+    <a class="btn btn--arena btn--chico cab__cta" href="/reservar/">Reservar</a>
+    <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-abrir>${icono('menu')}<span>Menú</span></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú del sitio" hidden data-menu>
+  <div class="menu__top">
+    ${marca()}
+    <button class="menu__cerrar" type="button" data-menu-cerrar>${icono('cerrar')}<span>Cerrar</span></button>
+  </div>
+  <nav aria-label="Menú principal">
+    <ul class="menu__lista">
+      <li><a href="/"${ruta === '/' ? ' aria-current="page"' : ''}>Inicio</a></li>
+      ${NAV.map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}
+    </ul>
   </nav>
-</header>`;
+  <div class="menu__pie">
+    <a class="btn btn--arena" href="/reservar/">Reservar mi cupo</a>
+    <a class="btn btn--borde" href="${wa('Hola, quiero información de un viaje.')}" target="_blank" rel="noopener">${icono('whatsapp')}<span>${telPrincipal.visible}</span></a>
+    <p class="lema">${esc(sitio.lema)}</p>
+  </div>
+</div>`;
 }
 
 function pie() {
   const d = sitio.direccion;
-  const w = sitio.whatsapp[0];
-  return `<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand-col">
-        <div class="footer-brand-row">
-          <img class="footer-logo" src="/icon-192.png" width="44" height="44" alt="">
-          <div class="footer-wordmark"><span class="wordmark-slate">escondidas</span><wbr><span class="wordmark-sand">multiservices</span></div>
-        </div>
-        <p class="footer-tagline">Sueña, explora, descubre.</p>
-      </div>
-      <nav aria-labelledby="pie-explora">
-        <h2 class="footer-col-title" id="pie-explora">Explora</h2>
-        <div class="footer-links">
-          <a href="/" class="footer-link">Inicio</a>
-          <a href="/excursiones/" class="footer-link">Excursiones</a>
-          <a href="/excursiones/macao/" class="footer-link">Macao + Basílica de Higüey</a>
-          <a href="/hoteles/" class="footer-link">Hoteles</a>
-          <a href="/arma-tu-viaje/" class="footer-link">Arma tu viaje</a>
-          ${secciones.paquetes ? '<a href="/paquetes/" class="footer-link">Paquetes</a>' : ''}
-          ${secciones.cruceros ? '<a href="/cruceros/" class="footer-link">Cruceros</a>' : ''}
-        </div>
-      </nav>
-      <nav aria-labelledby="pie-ayuda">
-        <h2 class="footer-col-title" id="pie-ayuda">Ayuda</h2>
-        <div class="footer-links">
-          <a href="/reservar/" class="footer-link">Reservar un cupo</a>
-          <a href="/como-reservar/" class="footer-link">Cómo reservar</a>
-          <a href="/terminos/" class="footer-link">Términos y condiciones</a>
-          <a href="/privacidad/" class="footer-link">Privacidad</a>
-          <a href="/creditos/" class="footer-link">Créditos de fotos</a>
-        </div>
-      </nav>
-      <div>
-        <h2 class="footer-col-title">Contacto</h2>
-        <div class="footer-links">
-          <a href="${wa('', w.numero)}" target="_blank" rel="noopener" class="footer-link">${w.visible}</a>
-          <a href="mailto:${sitio.correo}" class="footer-link">${sitio.correo}</a>
-          <a href="${ig()}" target="_blank" rel="noopener" class="footer-link">Instagram: @${esc(sitio.redes.instagram)}</a>
-        </div>
+  return `<footer class="pie tema-noche">
+  <div class="cont pie__grid">
+    <div class="pie__intro">
+      <img src="/img/marca/emblema.svg" width="64" height="64" alt="" class="pie__emblema">
+      <p>Agencia de viajes en Santiago de los Caballeros. Excursiones en grupo, resorts y cruceros.</p>
+      <p class="lema">${esc(sitio.lema)}</p>
+      <div class="pie__redes">
+        <a href="${ig()}" target="_blank" rel="noopener" aria-label="Instagram de Escondidas">${icono('instagram')}</a>
+        <a href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp de Escondidas">${icono('whatsapp')}</a>
+        <a href="mailto:${sitio.correo}" aria-label="Correo de Escondidas">${icono('correo')}</a>
       </div>
     </div>
-    <div class="footer-bottom">
+    <nav aria-labelledby="pie-explora">
+      <h2 id="pie-explora">Explora</h2>
+      <ul>
+        <li><a href="/excursiones/">Excursiones</a></li>
+        <li><a href="/excursiones/macao/">Macao + Basílica de Higüey</a></li>
+        <li><a href="/hoteles/">Hoteles y resorts</a></li>
+        <li><a href="/arma-tu-viaje/">Arma tu viaje</a></li>
+        ${secciones.paquetes ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}
+        ${secciones.cruceros ? '<li><a href="/cruceros/">Cruceros</a></li>' : ''}
+      </ul>
+    </nav>
+    <nav aria-labelledby="pie-ayuda">
+      <h2 id="pie-ayuda">Ayuda</h2>
+      <ul>
+        <li><a href="/reservar/">Reservar un cupo</a></li>
+        <li><a href="/como-reservar/">Cómo reservar y pagar</a></li>
+        <li><a href="/terminos/">Términos y condiciones</a></li>
+        <li><a href="/privacidad/">Privacidad</a></li>
+        <li><a href="/creditos/">Créditos de fotos</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Visítanos</h2>
       <address>
-        <p>Oficina: ${esc(d.calle)}, ${esc(d.sector)}, Santiago</p>
-        <p>${ph(sitio.horario, 'Horario por confirmar')}</p>
+        ${esc(d.calle)}<br>${esc(d.sector)}, Santiago<br>
+        <span class="pie__horario">${ph(sitio.horario, 'Horario por confirmar')}</span>
       </address>
-      <p>© ${ANIO} ${esc(sitio.nombre)}. Precios por persona, sujetos a disponibilidad.</p>
+      <ul class="pie__contacto">
+        ${sitio.whatsapp.map((w) => `<li><a href="${wa('', w.numero)}" target="_blank" rel="noopener">${icono('whatsapp')}${w.visible}</a></li>`).join('')}
+        <li><a href="mailto:${sitio.correo}">${icono('correo')}${sitio.correo}</a></li>
+      </ul>
     </div>
+  </div>
+  <svg class="pie__marca" viewBox="0 0 1000 92" aria-hidden="true" focusable="false"><text x="0" y="89" textLength="1000" lengthAdjust="spacingAndGlyphs">ESCONDIDAS</text></svg>
+  <div class="cont pie__legal">
+    <p>© ${ANIO} ${esc(sitio.nombre)}. Precios por persona, sujetos a disponibilidad.</p>
+    <p><a href="#contenido">Volver arriba</a></p>
   </div>
 </footer>`;
 }
@@ -141,8 +155,7 @@ ${BORRADOR ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonica
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jakarta-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/estilos.css?v=${VERSION}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
@@ -154,7 +167,7 @@ ${cabecera(ruta)}
 ${cuerpo}
 </main>
 ${pie()}
-${flotante ? `<aside aria-label="Contacto rápido"><a class="flotante wa-float" href="${wa('Hola, quiero información de un viaje.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al ${telPrincipal.visible}">${SVG.enviar}</a></aside>` : ''}
+${flotante ? `<aside aria-label="Contacto rápido"><a class="flotante" href="${wa('Hola, quiero información de un viaje.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al ${telPrincipal.visible}">${icono('whatsapp')}</a></aside>` : ''}
 ${BORRADOR ? `<aside aria-label="Aviso de vista previa"><div class="aviso-borrador" role="note" data-aviso><span>${icono('lapiz')}Vista previa: los recuadros punteados son datos por confirmar.</span><button type="button" data-aviso-cerrar>Entendido</button></div></aside>` : ''}
 <script type="application/json" id="config">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>
 <script src="/js/app.js?v=${VERSION}" defer></script>
