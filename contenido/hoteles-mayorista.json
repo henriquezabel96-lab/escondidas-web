@@ -1,0 +1,331 @@
+[
+ {
+  "slug": "wyndham-alltra-punta-cana",
+  "nombre": "Wyndham Alltra Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "ALLTRA PUNTA CANA"
+  ]
+ },
+ {
+  "slug": "bavaro-princess",
+  "nombre": "Bávaro Princess",
+  "zona": "punta-cana",
+  "moneda": "RD$"
+ },
+ {
+  "slug": "caribe-deluxe-princess",
+  "nombre": "Caribe Deluxe Princess",
+  "zona": "punta-cana",
+  "moneda": "RD$"
+ },
+ {
+  "slug": "tropical-deluxe-princess",
+  "nombre": "Tropical Deluxe Princess",
+  "zona": "punta-cana",
+  "moneda": "RD$"
+ },
+ {
+  "slug": "grand-bavaro-princess",
+  "nombre": "Grand Bávaro Princess",
+  "zona": "punta-cana",
+  "moneda": "RD$",
+  "alias": [
+   "GRAN BAVARO PRINCESS"
+  ]
+ },
+ {
+  "slug": "punta-cana-princess",
+  "nombre": "Punta Cana Princess",
+  "zona": "punta-cana",
+  "moneda": "RD$"
+ },
+ {
+  "slug": "dreams-flora",
+  "nombre": "Dreams Flora",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "dreams-onyx",
+  "nombre": "Dreams Onyx",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "dreams-royal-beach",
+  "nombre": "Dreams Royal Beach",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "family-selection-grand-palladium-select-bavaro",
+  "nombre": "Family Selection at Grand Palladium Select Bávaro",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "grand-palladium-select-bavaro",
+  "nombre": "Grand Palladium Select Bávaro",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD",
+  "alias": [
+   "PALLADIUM SELECT BAVARO"
+  ]
+ },
+ {
+  "slug": "grand-palladium-punta-cana",
+  "nombre": "Grand Palladium Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "grand-palladium-palace",
+  "nombre": "Grand Palladium Palace",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "PALLADIUM PALACE PUNTA CANA",
+   "PALLADIUM PUNTA PALACE PUNTA CANA"
+  ]
+ },
+ {
+  "slug": "hard-rock-punta-cana",
+  "nombre": "Hard Rock Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "HARD ROCK"
+  ]
+ },
+ {
+  "slug": "hyatt-vivid-punta-cana",
+  "nombre": "Hyatt Vivid Punta Cana",
+  "zona": "punta-cana",
+  "lugar": "Cabeza de Toro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "iberostar-selection-coral-bavaro",
+  "nombre": "Iberostar Selection Coral Bávaro",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "lopesan-caoba-lagoon",
+  "nombre": "Lopesan Caoba Lagoon",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "lopesan-costa-bavaro",
+  "nombre": "Lopesan Costa Bávaro",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "melia-caribe-beach",
+  "nombre": "Meliá Caribe Beach",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "melia-punta-cana",
+  "nombre": "Meliá Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "moon-palace-the-grand-punta-cana",
+  "nombre": "Moon Palace The Grand Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "MOON PALACE THE GRAND"
+  ]
+ },
+ {
+  "slug": "nickelodeon-punta-cana",
+  "nombre": "Nickelodeon Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "occidental-caribe",
+  "nombre": "Occidental Caribe",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "occidental-punta-cana",
+  "nombre": "Occidental Punta Cana",
+  "zona": "punta-cana",
+  "lugar": "Bávaro",
+  "moneda": "USD",
+  "alias": [
+   "OCCIDENTAL GRAN PUNTA CANA",
+   "OCCIDENTAL GRAND PUNTA CANA"
+  ]
+ },
+ {
+  "slug": "ocean-blue-sand",
+  "nombre": "Ocean Blue & Sand",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "OCEAN BLUE AND SAND",
+   "OCEAN BLUE"
+  ]
+ },
+ {
+  "slug": "ocean-el-faro",
+  "nombre": "Ocean El Faro",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "royalton-chic-punta-cana",
+  "nombre": "Royalton Chic Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "royalton-hideaway-punta-cana",
+  "nombre": "Royalton Hideaway Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "royalton-punta-cana",
+  "nombre": "Royalton Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "royalton-splash-punta-cana",
+  "nombre": "Royalton Splash Punta Cana",
+  "zona": "punta-cana",
+  "moneda": "USD",
+  "alias": [
+   "ROYALTON SPLASH"
+  ]
+ },
+ {
+  "slug": "serenade-caribe-club",
+  "nombre": "Serenade Caribe Club",
+  "zona": "punta-cana",
+  "lugar": "Cabeza de Toro",
+  "moneda": "USD"
+ },
+ {
+  "slug": "sunscape-coco-punta-cana",
+  "nombre": "Sunscape Coco Punta Cana",
+  "zona": "punta-cana",
+  "lugar": "Cabeza de Toro",
+  "moneda": "USD",
+  "alias": [
+   "SUNSCAPE COCO"
+  ]
+ },
+ {
+  "slug": "sunscape-dominicus",
+  "nombre": "Sunscape Dominicus",
+  "zona": "la-romana",
+  "moneda": "USD"
+ },
+ {
+  "slug": "coral-costa-caribe",
+  "nombre": "Coral Costa Caribe",
+  "zona": "juan-dolio",
+  "lugar": "Juan Dolio",
+  "moneda": "USD"
+ },
+ {
+  "slug": "hodelpa-garden-suites",
+  "nombre": "Hodelpa Garden Suites",
+  "zona": "juan-dolio",
+  "lugar": "Juan Dolio",
+  "moneda": "USD"
+ },
+ {
+  "slug": "santo-domingo-bay",
+  "nombre": "Santo Domingo Bay",
+  "zona": "juan-dolio",
+  "lugar": "Boca Chica",
+  "moneda": "USD"
+ },
+ {
+  "slug": "casa-marina",
+  "nombre": "Casa Marina",
+  "zona": "puerto-plata",
+  "lugar": "Sosúa",
+  "moneda": "USD",
+  "alias": [
+   "CASA MARINA HOTELS"
+  ]
+ },
+ {
+  "slug": "cofresi-palm-beach",
+  "nombre": "Cofresí Palm Beach",
+  "zona": "puerto-plata",
+  "moneda": "USD"
+ },
+ {
+  "slug": "emotions-puerto-plata",
+  "nombre": "Emotions by Hodelpa Puerto Plata",
+  "zona": "puerto-plata",
+  "lugar": "Playa Dorada",
+  "moneda": "USD",
+  "alias": [
+   "EMOTIONS PUERTO PLATA"
+  ]
+ },
+ {
+  "slug": "gran-ventana",
+  "nombre": "Gran Ventana Beach Resort",
+  "zona": "puerto-plata",
+  "lugar": "Playa Dorada",
+  "moneda": "RD$"
+ },
+ {
+  "slug": "lifestyle-tropical",
+  "nombre": "Lifestyle Tropical",
+  "zona": "puerto-plata",
+  "moneda": "USD"
+ },
+ {
+  "slug": "marien-puerto-plata",
+  "nombre": "Marien Puerto Plata",
+  "zona": "puerto-plata",
+  "moneda": "USD"
+ },
+ {
+  "slug": "playa-bachata",
+  "nombre": "Playa Bachata",
+  "zona": "puerto-plata",
+  "lugar": "Maimón",
+  "moneda": "RD$",
+  "alias": [
+   "PLAYABACHATA"
+  ]
+ },
+ {
+  "slug": "viva-tangerine",
+  "nombre": "Viva Tangerine",
+  "zona": "puerto-plata",
+  "moneda": "USD"
+ },
+ {
+  "slug": "viva-v-heavens",
+  "nombre": "Viva V Heavens",
+  "zona": "puerto-plata",
+  "moneda": "USD"
+ }
+]

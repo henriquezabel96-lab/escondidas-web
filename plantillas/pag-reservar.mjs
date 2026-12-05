@@ -78,7 +78,7 @@ export function reservar() {
           <legend class="paso__t" tabindex="-1">Tus datos</legend>
           ${campo({ nombre: 'nombre', etiqueta: 'Nombre y apellido', requerido: true, autocomplete: 'name', error: 'Escribe tu nombre y apellido.' })}
           <div class="fila-campos">
-            ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 ()+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
+            ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 \\(\\)+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
             ${campo({ tipo: 'email', nombre: 'correo', etiqueta: 'Correo', autocomplete: 'email', error: 'Revisa el correo, parece incompleto.' })}
           </div>
           ${campo({ tipo: 'select', nombre: 'pago_deposito', etiqueta: '¿Cómo vas a pagar el depósito?', opciones: ['Transferencia bancaria', 'Depósito en el banco', 'Efectivo en la oficina'] })}

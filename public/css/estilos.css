@@ -1050,3 +1050,67 @@ img.img-carga.img-espera { opacity: 0; }
   .revela { opacity: 1; transform: none; }
   img.img-carga.img-espera { opacity: 1; }
 }
+
+/* ── Arma tu viaje ────────────────────────────────────────────────────────── */
+.js [data-sin-js] { display: none; }
+html:not(.js) [data-solo-js] { display: none; }
+.viaje__sinjs { display: grid; gap: 1rem; justify-items: start; }
+.viaje__sinjs h3 { font-size: 1.3rem; font-stretch: 86%; font-weight: 740; margin-top: .5rem; }
+.viaje__paso { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1.1rem; }
+.viaje__paso + .viaje__paso { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--linea); }
+.viaje__t { float: left; width: 100%; display: flex; align-items: center; gap: .7rem; padding: 0; font-size: 1.5rem; font-stretch: 84%; font-weight: 760; line-height: 1.1; }
+.viaje__n { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--pizarra); color: var(--arena); font-size: 1rem; font-stretch: 100%; font-weight: 720; font-variant-numeric: tabular-nums; }
+.viaje__aviso { display: grid; gap: .85rem; justify-items: start; padding: 1rem 1.15rem; border-radius: 1rem; background: var(--bruma); margin: 0; }
+.viaje__meses { margin: 0; padding: 0 0 .25rem; }
+.viaje__meses .filtro { min-height: 2.6rem; }
+
+/* Calendario: los días con hoteles se pueden tocar */
+.cal { max-width: 31rem; }
+.cal__cab, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
+.cal__cab span { text-align: center; font-size: .8rem; font-weight: 600; color: var(--gris); padding-bottom: .35rem; }
+.cal__dia { aspect-ratio: 1; min-height: 2.5rem; display: grid; place-content: center; text-align: center; border-radius: .75rem; font-size: .95rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: #7f8e93; }
+.cal__dia--vacio { visibility: hidden; }
+.cal__dia--hay { padding: 0; border: 1.5px solid var(--arena); background: #fdf3e6; color: var(--pizarra); font-weight: 760; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.cal__dia--hay small { display: block; margin-top: .1rem; font-size: .62rem; font-weight: 620; color: var(--canela); }
+.cal__dia--hay:hover { background: #f9e2c4; }
+.cal__dia--hay[aria-pressed="true"] { background: var(--pizarra); border-color: var(--pizarra); color: #fff; }
+.cal__dia--hay[aria-pressed="true"] small { color: var(--arena); }
+@media (max-width: 479px) { .cal__dia--hay small { display: none; } }
+
+/* Hoteles de la fecha */
+.bloques { display: grid; gap: .65rem; }
+.bloque { position: relative; display: block; cursor: pointer; }
+.bloque input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.bloque__caja { display: grid; gap: .8rem; padding: 1rem 1.1rem; border-radius: 1rem; border: 1.5px solid var(--linea-fuerte); background: #fff; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.bloque:hover .bloque__caja { border-color: var(--gris); }
+.bloque input:checked + .bloque__caja { border-color: var(--pizarra); box-shadow: inset 0 0 0 1.5px var(--pizarra); background: #f5f8f8; }
+.bloque input:focus-visible + .bloque__caja { outline: 3px solid var(--pizarra); outline-offset: 2px; }
+.bloque__info { display: grid; gap: .2rem; align-content: start; }
+.bloque__nombre { font-size: 1.15rem; font-stretch: 88%; font-weight: 740; line-height: 1.2; }
+.bloque__lugar, .bloque__fechas, .bloque__ninos { font-size: .9rem; color: var(--gris); }
+.bloque__fechas { display: inline-flex; align-items: center; gap: .4rem; }
+.bloque__fechas .i { width: 1rem; height: 1rem; }
+.bloque__ninos { margin-top: .2rem; }
+.bloque__precio { display: grid; gap: .1rem; align-content: start; font-size: .85rem; color: var(--gris); }
+.bloque__precio strong { font-size: 1.65rem; font-stretch: 76%; font-weight: 800; line-height: 1.05; color: var(--pizarra); font-variant-numeric: tabular-nums; }
+.bloque__total { margin-top: .4rem; font-size: .92rem; color: var(--tinta); }
+.bloque__total b { font-weight: 720; font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) {
+  .bloque__caja { grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem); gap: 1.25rem; }
+  .bloque__precio { text-align: right; }
+}
+
+/* Día por día */
+.dias { display: grid; }
+.dia { position: relative; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1rem; padding-bottom: 1.6rem; }
+.dia::before { content: ""; position: absolute; left: 1.8rem; top: 4.6rem; bottom: .4rem; width: 2px; margin-left: -1px; background: var(--linea); }
+.dia:last-child { padding-bottom: 0; }
+.dia:last-child::before { display: none; }
+.dia__fecha { display: grid; justify-items: center; align-content: start; gap: .2rem; font-size: .82rem; font-weight: 620; color: var(--gris); }
+.dia__fecha .flap { font-size: 1.45rem; }
+.dia__txt p { margin: 0 0 .45rem; color: var(--gris); font-size: .95rem; }
+.dia__txt .dia__t { margin-bottom: .2rem; color: var(--tinta); font-size: 1.15rem; font-stretch: 88%; font-weight: 740; }
+.dia__act { display: grid; gap: .35rem; margin-top: .3rem; font-size: .9rem; font-weight: 620; }
+.dia__act select { min-height: 2.9rem; }
+.viaje__resumen dl:empty { display: none; }
+.viaje__paso .contador:last-child { border-bottom: 0; }

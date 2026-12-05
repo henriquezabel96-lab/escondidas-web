@@ -8,6 +8,7 @@ const ANIO = new Date().getFullYear();
 export const NAV = [
   { href: '/excursiones/', texto: 'Excursiones' },
   { href: '/hoteles/', texto: 'Hoteles' },
+  { href: '/arma-tu-viaje/', texto: 'Arma tu viaje' },
   ...(secciones.paquetes ? [{ href: '/paquetes/', texto: 'Paquetes' }] : []),
   ...(secciones.cruceros ? [{ href: '/cruceros/', texto: 'Cruceros' }] : []),
   { href: '/como-reservar/', texto: 'Cómo reservar' },
@@ -73,6 +74,7 @@ function pie() {
         <li><a href="/excursiones/">Excursiones</a></li>
         <li><a href="/excursiones/macao/">Macao + Basílica de Higüey</a></li>
         <li><a href="/hoteles/">Hoteles y resorts</a></li>
+        <li><a href="/arma-tu-viaje/">Arma tu viaje</a></li>
         ${secciones.paquetes ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}
         ${secciones.cruceros ? '<li><a href="/cruceros/">Cruceros</a></li>' : ''}
       </ul>
@@ -117,6 +119,7 @@ export function pagina({
   jsonld = [],
   flotante = true,
   datos = null,
+  scripts = [],
 }) {
   const url = sitio.url + ruta;
   const tituloCompleto = ruta === '/' ? titulo : `${titulo} · ${sitio.nombreCorto}`;
@@ -168,6 +171,7 @@ ${flotante ? `<aside aria-label="Contacto rápido"><a class="flotante" href="${w
 ${BORRADOR ? `<aside aria-label="Aviso de vista previa"><div class="aviso-borrador" role="note" data-aviso><span>${icono('lapiz')}Vista previa: los recuadros punteados son datos por confirmar.</span><button type="button" data-aviso-cerrar>Entendido</button></div></aside>` : ''}
 <script type="application/json" id="config">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>
 <script src="/js/app.js?v=${VERSION}" defer></script>
+${scripts.map((s) => `<script src="${s}?v=${VERSION}" defer></script>`).join('\n')}
 </body>
 </html>
 `;

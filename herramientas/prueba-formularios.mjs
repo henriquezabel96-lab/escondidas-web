@@ -1,6 +1,6 @@
 // Prueba de punta a punta: reserva en 4 pasos y cotización de hotel.
 import { createRequire } from 'node:module';
-const require = createRequire('/home/claude/esc/web2/');
+const require = createRequire(process.env.PW_DIR || '/opt/npm-tools/');
 const { chromium } = require('playwright-core');
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

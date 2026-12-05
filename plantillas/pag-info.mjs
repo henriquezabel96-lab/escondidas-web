@@ -111,7 +111,7 @@ export function contacto() {
       <p class="form__nota">Te respondemos por WhatsApp. También llega una copia al correo de la agencia.</p>
       ${campo({ nombre: 'nombre', etiqueta: 'Tu nombre', requerido: true, autocomplete: 'name', error: 'Escribe tu nombre.' })}
       <div class="fila-campos">
-        ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 ()+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
+        ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 \\(\\)+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
         ${campo({ tipo: 'email', nombre: 'correo', etiqueta: 'Tu correo', autocomplete: 'email', error: 'Revisa el correo, parece incompleto.' })}
       </div>
       ${campo({ tipo: 'select', nombre: 'interes', etiqueta: '¿Qué te interesa?', opciones: ['Excursión a Macao', 'Otra excursión', 'Hotel o resort', ...(secciones.paquetes ? ['Paquete de viaje'] : []), 'Crucero', 'Boleto aéreo', 'Rent car', 'Seguro de viaje', 'Otra cosa'] })}

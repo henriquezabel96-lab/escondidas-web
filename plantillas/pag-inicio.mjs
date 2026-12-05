@@ -114,7 +114,7 @@ export function inicio() {
     <div class="carrusel__pista" data-pista>
       ${hoteles.map((h) => tarjetaHotel(h, zonas)).join('')}
     </div>
-    <p style="margin-top:1.75rem">${enlaceFlecha('Ver todos los hoteles', '/hoteles/')}</p>
+    <p class="acciones" style="margin-top:1.75rem;gap:.75rem 2rem">${enlaceFlecha('Ver todos los hoteles', '/hoteles/')}${enlaceFlecha('Buscar hotel por fecha', '/arma-tu-viaje/')}</p>
   </div>
 </section>
 

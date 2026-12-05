@@ -1,7 +1,7 @@
 // Capturas de revisión: node herramientas/capturas.mjs <ruta> <dispositivo> [salida] [--full]
 // dispositivo: movil (390x844) | tablet (820x1180) | laptop (1440x900)
 import { createRequire } from 'node:module';
-const require = createRequire('/home/claude/esc/web2/');
+const require = createRequire(process.env.PW_DIR || '/opt/npm-tools/');
 const { chromium } = require('playwright-core');
 
 const DISP = {

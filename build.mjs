@@ -10,6 +10,7 @@ import { listado as excursionesListado, detalle as excursionDetalle, ficha as ex
 import { reservar } from './plantillas/pag-reservar.mjs';
 import { listado as hotelesListado, ficha as hotelFicha } from './plantillas/pag-hoteles.mjs';
 import { paginaPaquetes, paginaCruceros, detalleCrucero } from './plantillas/pag-viajes.mjs';
+import { armaTuViaje } from './plantillas/pag-viaje.mjs';
 import { comoReservar, contacto, terminos, privacidad, creditos, gracias, noEncontrada } from './plantillas/pag-info.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -39,6 +40,7 @@ const choque = hotelesRetirados.filter((r) => hoteles.some((h) => h.slug === r))
 if (choque.length) throw new Error(`Hoteles retirados que siguen publicados: ${choque.join(', ')}`);
 escribir('/hoteles/', hotelesListado(), { prioridad: '0.8' });
 for (const h of hoteles) escribir(`/hoteles/${h.slug}/`, hotelFicha(h), { prioridad: '0.7' });
+escribir('/arma-tu-viaje/', armaTuViaje(), { prioridad: '0.8' });
 if (secciones.paquetes) escribir('/paquetes/', paginaPaquetes(), { prioridad: '0.7' });
 if (secciones.cruceros) {
   escribir('/cruceros/', paginaCruceros(), { prioridad: '0.7' });
@@ -74,6 +76,9 @@ fs.writeFileSync(
 /macao/*              /excursiones/macao/          301
 /excursion-macao      /excursiones/macao/          301
 /reservar/macao       /reservar/?excursion=macao   302
+/viaje                /arma-tu-viaje/              301
+/viajes               /arma-tu-viaje/              301
+/itinerario           /arma-tu-viaje/              301
 /wa                   https://wa.me/${sitio.whatsapp[0].numero}   302
 /whatsapp             https://wa.me/${sitio.whatsapp[0].numero}   302
 /ig                   ${ig}   302

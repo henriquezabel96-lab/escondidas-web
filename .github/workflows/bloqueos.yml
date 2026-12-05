@@ -1,0 +1,80 @@
+# Actualiza las fechas y precios de "Arma tu viaje" desde la hoja de bloqueos del mayorista.
+# Cada 4 horas: descarga la hoja, la revisa con herramientas/bloqueos.py y, si algo cambió,
+# guarda contenido/bloqueos.json. Ese cambio hace que Netlify vuelva a publicar la web.
+#
+# Necesita un secreto del repositorio: HOJA_BLOQUEOS_ID (el código largo del enlace de la hoja,
+# lo que va entre /d/ y /edit). Se pone en Settings → Secrets and variables → Actions.
+#
+# Si la hoja falla (no baja, no se entiende o queda vacía), la web sigue con la última copia buena
+# y GitHub te manda un correo. También te avisa una vez cuando aparece un hotel o un precio que
+# no se puede publicar (sale en el registro de la ejecución).
+name: Bloqueos de hoteles
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bloqueos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar lector de Excel
+        run: pip install openpyxl==3.1.5
+
+      - name: Descargar la hoja
+        env:
+          HOJA: ${{ secrets.HOJA_BLOQUEOS_ID }}
+        run: |
+          if [ -z "$HOJA" ]; then
+            echo "::error::Falta el secreto HOJA_BLOQUEOS_ID (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          curl -sSfL --retry 3 --retry-delay 20 --max-time 90 \
+            -o "$RUNNER_TEMP/hoja.xlsx" \
+            "https://docs.google.com/spreadsheets/d/$HOJA/export?format=xlsx"
+          if [ "$(head -c 2 "$RUNNER_TEMP/hoja.xlsx")" != "PK" ]; then
+            echo "::error::Lo que bajó no es un Excel. Revisa que la hoja siga compartida con enlace."
+            exit 1
+          fi
+
+      - name: Revisar la hoja
+        id: revisar
+        run: |
+          set +e
+          python3 herramientas/bloqueos.py "$RUNNER_TEMP/hoja.xlsx"
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar si cambió
+        if: steps.revisar.outputs.codigo == '0' || steps.revisar.outputs.codigo == '3'
+        run: |
+          git config user.name "Bloqueos (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contenido/bloqueos.json herramientas/bloqueos-avisado.txt
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "Bloqueos de hoteles: actualización automática"
+            git pull --rebase --quiet
+            git push
+          fi
+
+      - name: Avisar
+        if: steps.revisar.outputs.codigo != '0'
+        run: |
+          echo "::error::Revisa el paso «Revisar la hoja»: ahí dice qué no se pudo publicar."
+          exit 1

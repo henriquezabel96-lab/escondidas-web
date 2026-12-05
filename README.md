@@ -23,6 +23,7 @@ Sitio estático para Netlify: 19 páginas (Fase 1 + Fase 2), formularios con Net
 - Cómo reservar y pagar
 - Contacto
 - Hoteles con filtro por zona y una ficha para cada uno de los 4 resorts
+- Arma tu viaje (`/arma-tu-viaje/`, también `/viaje`): destino → personas → fecha → hotel → día por día → enviar
 - Paquetes
 - Cruceros y la página del Crucero de Año Nuevo
 - Términos, privacidad, créditos de fotos, gracias y 404
@@ -64,6 +65,7 @@ Cada formulario guarda el envío en Netlify y además arma el mensaje de WhatsAp
 | `reserva` | /reservar/ · genera un código tipo `ESC-MAC-7K3Q` |
 | `avisame` | /excursiones/ · "Avísame cuando haya fecha" |
 | `cotizacion-hotel` | /hoteles/ y la ficha de cada hotel |
+| `itinerario` | /arma-tu-viaje/ · genera un código tipo `ESC-ITI-7K3Q` y trae hotel, fechas, estimado y el enlace al viaje |
 | `cotizacion-paquete` | /paquetes/ |
 | `cotizacion-crucero` | /cruceros/ |
 | `crucero-grupo` | /cruceros/ano-nuevo/ |
@@ -102,6 +104,42 @@ Desde ese momento, lo que Pedro cambie en la hoja se ve en la web en pocos minut
 - Precio de las cabinas
 
 Si la hoja no responde, la web muestra los precios publicados.
+
+## Arma tu viaje (hoja de bloqueos del mayorista)
+
+La página `/arma-tu-viaje/` muestra los hoteles que tienen habitaciones separadas (bloqueos) para cada fecha,
+con el precio por persona por noche de la hoja del mayorista, tal cual viene (sin recargo).
+
+**Cómo llegan las fechas a la web.** Cada 4 horas, GitHub (`.github/workflows/bloqueos.yml`) baja la hoja,
+la revisa con `herramientas/bloqueos.py` y guarda lo que sirve en `contenido/bloqueos.json`. Si algo cambió,
+Netlify vuelve a publicar solo. También se puede correr a mano: GitHub → Actions → Bloqueos de hoteles → Run workflow.
+
+**Una sola vez:** en GitHub → Settings → Secrets and variables → Actions → New repository secret, crea
+`HOJA_BLOQUEOS_ID` con el código de la hoja (lo que va entre `/d/` y `/edit` en su enlace). El repositorio es
+público, por eso el código de la hoja no va escrito en ningún archivo. La hoja tiene que seguir compartida
+"cualquier persona con el enlace".
+
+**Qué se publica y qué no.**
+- Solo bloqueos con habitaciones (`DISPONIBLE` mayor que 0 y sin "No disponible") que entran desde pasado mañana.
+- DBL, TPL y SGL son por persona por noche; CHD 1 y CHD 2, por niño por noche. Los textos de niños ("GRATIS 3-12 AÑOS") salen como condición.
+- La moneda la pone la lista de hoteles, no la hoja: los Princess, Gran Ventana y Playa Bachata van en RD$; el resto en US$. Nunca se convierten ni se mezclan.
+- Nunca se copian los contactos del mayorista, la columna GRATUIDAD, la cantidad de habitaciones ni su nombre.
+- Si dos filas son la misma estadía, sale la más barata; si tienen el mismo precio pero distinto el resto, eso se cotiza.
+
+**Hoteles.** `contenido/hoteles-mayorista.json` dice cómo se llama cada hotel en la web, su zona, su moneda y los
+nombres con que aparece en la hoja (`alias`). Un hotel que no está en esa lista **no sale** y GitHub manda un correo
+una vez, con el nombre tal como viene en la hoja. Para agregarlo: copia una entrada, cambia `slug`, `nombre`,
+`zona` (`punta-cana`, `la-romana`, `puerto-plata`, `juan-dolio`, `miches`, `samana`), `moneda` (`USD` o `RD$`) y pon
+el nombre de la hoja en `alias`. Lo mismo pasa con un precio que no cuadra con la moneda del hotel.
+
+**Si la hoja falla** (no baja, cambia de formato o queda vacía), la web sigue con la última copia buena y GitHub avisa por correo.
+
+**El estimado.** 1 adulto usa SGL, 2 adultos DBL, 3 adultos TPL y 4 adultos dos dobles; 5 o más se cotizan. Los niños
+solo se calculan con 2 adultos y hasta 2 niños; si no, se cotizan. Transporte y excursiones siempre se cotizan:
+la lista de opciones está en `contenido/datos.mjs`, en `viaje`.
+
+**Pruebas:** `python3 herramientas/prueba-bloqueos.py` (la hoja con todos los casos raros) y
+`node build.mjs && node herramientas/prueba-viaje.mjs` (cuentas, fechas en varias zonas horarias y la página en un celular).
 
 ## Antes de lanzar
 

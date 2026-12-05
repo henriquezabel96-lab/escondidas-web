@@ -31,7 +31,7 @@ export function formHotel({ hotel = '', titulo = 'Cotiza este hotel', id = 'coti
     ${campo({ nombre: 'edades_ninos', etiqueta: 'Edades de los niños', ayuda: 'Los precios de niños cambian según la edad.' })}
     <div class="fila-campos">
       ${campo({ nombre: 'nombre', etiqueta: 'Tu nombre', requerido: true, autocomplete: 'name', error: 'Escribe tu nombre.' })}
-      ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 ()+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
+      ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 \\(\\)+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
     </div>
     ${campo({ tipo: 'textarea', nombre: 'comentario', etiqueta: 'Comentarios', filas: 3, placeholder: 'Ej.: es nuestra luna de miel, preferimos habitación con vista al mar.' })}
     <button class="btn btn--pizarra" type="submit">${icono('whatsapp')}<span>Pedir cotización</span></button>
@@ -90,7 +90,7 @@ export function listado() {
     ${m.html}
     <h1 class="t-titulo">Resorts todo incluido en las mejores playas del país</h1>
     <p class="t-lead">Elige la zona, compara y cotiza con tus fechas. Separas con un depósito y pagas el resto en cuotas antes de la entrada.</p>
-    <div class="acciones">${botonWa('Cotizar por WhatsApp', 'Hola, quiero cotizar un hotel.', { estilo: 'pizarra' })}<a class="btn btn--borde" href="#cotizar">Llenar el formulario</a></div>
+    <div class="acciones"><a class="btn btn--pizarra" href="/arma-tu-viaje/">${icono('calendario')}<span>Buscar hotel por fecha</span></a>${botonWa('Cotizar por WhatsApp', 'Hola, quiero cotizar un hotel.', { estilo: 'borde' })}</div>
   </div>
 </section>
 

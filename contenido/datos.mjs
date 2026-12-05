@@ -72,6 +72,7 @@ export const zonas = [
   { id: 'la-romana', nombre: 'La Romana y Bayahíbe' },
   { id: 'samana', nombre: 'Samaná' },
   { id: 'puerto-plata', nombre: 'Puerto Plata' },
+  { id: 'juan-dolio', nombre: 'Juan Dolio y Boca Chica' },
 ];
 
 // ─── EXCURSIONES ─────────────────────────────────────────────────────────────
@@ -585,6 +586,22 @@ export const hotelesRetirados = [
   'viva-dominicus-palace',
   'viva-miches',
 ];
+
+// ─── ARMA TU VIAJE (/arma-tu-viaje/) ─────────────────────────────────────────
+// Las fechas y precios de hotel salen solos de contenido/bloqueos.json (lo actualiza
+// GitHub cada 4 horas desde la hoja del mayorista; ver README). Aquí solo va lo que la
+// persona puede agregar a su viaje. Todo esto se cotiza: en la web no lleva precio.
+export const viaje = {
+  // De dónde puede salir el transporte (la primera opción es "sin transporte")
+  transporte: ['Santiago', 'Santo Domingo', 'Puerto Plata', 'La Vega', 'Otra ciudad'],
+  // Actividades que se pueden pedir para un día del viaje, por zona
+  actividades: {
+    'punta-cana': ['Isla Saona', 'Catamarán con snorkel', 'Buggies y cenote', 'Parasailing', 'Nado con delfines'],
+    'la-romana': ['Isla Saona', 'Isla Catalina', 'Altos de Chavón'],
+    'puerto-plata': ['Teleférico y Fortaleza San Felipe', '27 Charcos de Damajagua', 'Ocean World', 'Paseo por Sosúa y Cabarete'],
+    'juan-dolio': ['Zona Colonial de Santo Domingo', 'Los Tres Ojos', 'Día de playa en Boca Chica'],
+  },
+};
 
 // ─── PAQUETES ────────────────────────────────────────────────────────────────
 // Sección apagada: la agencia todavía no confirma paquetes (nov 2026). No sale en el menú,

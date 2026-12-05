@@ -1,0 +1,1956 @@
+{
+ "actualizado": "2026-12-05T09:54-04:00",
+ "bloques": [
+  {
+   "hotel": "hodelpa-garden-suites",
+   "entrada": "2026-12-11",
+   "salida": "2026-12-13",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 109.0,
+   "tpl": 106.0,
+   "sgl": 185.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "hodelpa-garden-suites-2026-12-11-2n"
+  },
+  {
+   "hotel": "lopesan-costa-bavaro",
+   "entrada": "2026-12-11",
+   "salida": "2026-12-13",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 183.0,
+   "tpl": 168.0,
+   "sgl": 275.0,
+   "chd1": {
+    "precio": 92.0
+   },
+   "chd2": {
+    "precio": 92.0
+   },
+   "id": "lopesan-costa-bavaro-2026-12-11-2n"
+  },
+  {
+   "hotel": "ocean-blue-sand",
+   "entrada": "2026-12-11",
+   "salida": "2026-12-13",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 169.0,
+   "tpl": 165.0,
+   "sgl": 225.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "precio": 84.5
+   },
+   "id": "ocean-blue-sand-2026-12-11-2n"
+  },
+  {
+   "hotel": "grand-bavaro-princess",
+   "entrada": "2026-12-18",
+   "salida": "2026-12-20",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 8235.0,
+   "tpl": 7900.0,
+   "sgl": 10520.0,
+   "chd1": {
+    "precio": 3650.0
+   },
+   "chd2": {
+    "precio": 3650.0
+   },
+   "id": "grand-bavaro-princess-2026-12-18-2n"
+  },
+  {
+   "hotel": "caribe-deluxe-princess",
+   "entrada": "2026-12-23",
+   "salida": "2026-12-25",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 16554.0,
+   "chd1": {
+    "precio": 6200.0
+   },
+   "chd2": {
+    "precio": 6200.0
+   },
+   "id": "caribe-deluxe-princess-2026-12-23-2n"
+  },
+  {
+   "hotel": "dreams-royal-beach",
+   "entrada": "2026-12-31",
+   "salida": "2027-01-02",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 380.0,
+   "id": "dreams-royal-beach-2026-12-31-2n"
+  },
+  {
+   "hotel": "dreams-onyx",
+   "entrada": "2027-01-01",
+   "salida": "2027-01-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 270.0,
+   "id": "dreams-onyx-2027-01-01-2n"
+  },
+  {
+   "hotel": "dreams-royal-beach",
+   "entrada": "2027-01-01",
+   "salida": "2027-01-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 335.0,
+   "id": "dreams-royal-beach-2027-01-01-2n"
+  },
+  {
+   "hotel": "hyatt-vivid-punta-cana",
+   "entrada": "2027-01-01",
+   "salida": "2027-01-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 310.0,
+   "chd1": {
+    "noAplica": true
+   },
+   "chd2": {
+    "noAplica": true
+   },
+   "id": "hyatt-vivid-punta-cana-2027-01-01-2n"
+  },
+  {
+   "hotel": "dreams-flora",
+   "entrada": "2027-01-08",
+   "salida": "2027-01-10",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 261.5,
+   "chd1": {
+    "precio": 63.0
+   },
+   "chd2": {
+    "precio": 63.0
+   },
+   "id": "dreams-flora-2027-01-08-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-01-08",
+   "salida": "2027-01-10",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-01-08-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-01-22",
+   "salida": "2027-01-24",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-01-22-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-01-29",
+   "salida": "2027-01-31",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 464.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-01-29-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-01-29",
+   "salida": "2027-01-31",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-01-29-2n"
+  },
+  {
+   "hotel": "family-selection-grand-palladium-select-bavaro",
+   "entrada": "2027-02-05",
+   "salida": "2027-02-07",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 388.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "id": "family-selection-grand-palladium-select-bavaro-2027-02-05-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-02-12",
+   "salida": "2027-02-14",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-02-12-2n"
+  },
+  {
+   "hotel": "santo-domingo-bay",
+   "entrada": "2027-02-13",
+   "salida": "2027-02-14",
+   "noches": 1,
+   "moneda": "USD",
+   "dbl": 132.0,
+   "id": "santo-domingo-bay-2027-02-13-1n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-02-26",
+   "salida": "2027-02-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 525.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-02-26-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-02-26",
+   "salida": "2027-02-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-02-26-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-03-12",
+   "salida": "2027-03-14",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 155.0,
+   "chd1": {
+    "precio": 62.0
+   },
+   "chd2": {
+    "precio": 39.0
+   },
+   "id": "occidental-caribe-2027-03-12-2n"
+  },
+  {
+   "hotel": "dreams-flora",
+   "entrada": "2027-03-19",
+   "salida": "2027-03-21",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 261.5,
+   "chd1": {
+    "precio": 63.0
+   },
+   "chd2": {
+    "precio": 63.0
+   },
+   "id": "dreams-flora-2027-03-19-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-03-19",
+   "salida": "2027-03-21",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 485.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-03-19-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-03-25",
+   "salida": "2027-03-28",
+   "noches": 3,
+   "moneda": "USD",
+   "dbl": 656.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-03-25-3n"
+  },
+  {
+   "hotel": "royalton-splash-punta-cana",
+   "entrada": "2027-03-25",
+   "salida": "2027-03-28",
+   "noches": 3,
+   "moneda": "USD",
+   "dbl": 190.0,
+   "chd1": {
+    "precio": 95.0
+   },
+   "chd2": {
+    "precio": 95.0
+   },
+   "id": "royalton-splash-punta-cana-2027-03-25-3n"
+  },
+  {
+   "hotel": "nickelodeon-punta-cana",
+   "entrada": "2027-03-26",
+   "salida": "2027-03-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 295.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-12 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-12 años"
+   },
+   "id": "nickelodeon-punta-cana-2027-03-26-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-03-26",
+   "salida": "2027-03-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 190.0,
+   "chd1": {
+    "precio": 95.0
+   },
+   "chd2": {
+    "precio": 95.0
+   },
+   "id": "occidental-caribe-2027-03-26-2n"
+  },
+  {
+   "hotel": "royalton-chic-punta-cana",
+   "entrada": "2027-03-26",
+   "salida": "2027-03-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 180.0,
+   "id": "royalton-chic-punta-cana-2027-03-26-2n"
+  },
+  {
+   "hotel": "royalton-hideaway-punta-cana",
+   "entrada": "2027-03-26",
+   "salida": "2027-03-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 210.0,
+   "chd1": {
+    "noAplica": true
+   },
+   "chd2": {
+    "noAplica": true
+   },
+   "id": "royalton-hideaway-punta-cana-2027-03-26-2n"
+  },
+  {
+   "hotel": "nickelodeon-punta-cana",
+   "entrada": "2027-04-09",
+   "salida": "2027-04-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 245.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-12 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "3 niños gratis 3-12 años"
+   },
+   "id": "nickelodeon-punta-cana-2027-04-09-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-04-16",
+   "salida": "2027-04-18",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-04-16-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-04-23",
+   "salida": "2027-04-25",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-04-23-2n"
+  },
+  {
+   "hotel": "grand-palladium-palace",
+   "entrada": "2027-04-30",
+   "salida": "2027-05-02",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 158.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-12 años"
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "grand-palladium-palace-2027-04-30-2n"
+  },
+  {
+   "hotel": "grand-palladium-punta-cana",
+   "entrada": "2027-04-30",
+   "salida": "2027-05-02",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 138.0,
+   "chd1": {
+    "noAplica": true
+   },
+   "chd2": {
+    "noAplica": true
+   },
+   "id": "grand-palladium-punta-cana-2027-04-30-2n"
+  },
+  {
+   "hotel": "grand-palladium-select-bavaro",
+   "entrada": "2027-04-30",
+   "salida": "2027-05-02",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 194.0,
+   "id": "grand-palladium-select-bavaro-2027-04-30-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-04-30",
+   "salida": "2027-05-02",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 375.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-04-30-2n"
+  },
+  {
+   "hotel": "coral-costa-caribe",
+   "entrada": "2027-05-01",
+   "salida": "2027-05-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 115.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 0-8 años"
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "coral-costa-caribe-2027-05-01-2n"
+  },
+  {
+   "hotel": "emotions-puerto-plata",
+   "entrada": "2027-05-07",
+   "salida": "2027-05-09",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "id": "emotions-puerto-plata-2027-05-07-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-05-07",
+   "salida": "2027-05-09",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 360.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-05-07-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-05-07",
+   "salida": "2027-05-09",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-05-07-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-05-14",
+   "salida": "2027-05-16",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-05-14-2n"
+  },
+  {
+   "hotel": "hard-rock-punta-cana",
+   "entrada": "2027-05-21",
+   "salida": "2027-05-23",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 268.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "2 niños gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "2 niños gratis"
+   },
+   "id": "hard-rock-punta-cana-2027-05-21-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-05-21",
+   "salida": "2027-05-23",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 350.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "3 niños gratis 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "3 niños gratis 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-05-21-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-05-21",
+   "salida": "2027-05-23",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-05-21-2n"
+  },
+  {
+   "hotel": "family-selection-grand-palladium-select-bavaro",
+   "entrada": "2027-05-28",
+   "salida": "2027-05-30",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 216.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "id": "family-selection-grand-palladium-select-bavaro-2027-05-28-2n"
+  },
+  {
+   "hotel": "moon-palace-the-grand-punta-cana",
+   "entrada": "2027-05-28",
+   "salida": "2027-05-30",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 420.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis hasta 17 años"
+   },
+   "id": "moon-palace-the-grand-punta-cana-2027-05-28-2n"
+  },
+  {
+   "hotel": "royalton-punta-cana",
+   "entrada": "2027-05-28",
+   "salida": "2027-05-30",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 150.0,
+   "chd1": {
+    "precio": 75.0
+   },
+   "chd2": {
+    "precio": 75.0
+   },
+   "id": "royalton-punta-cana-2027-05-28-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-06-04",
+   "salida": "2027-06-06",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 120.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "occidental-punta-cana-2027-06-04-2n"
+  },
+  {
+   "hotel": "royalton-punta-cana",
+   "entrada": "2027-06-04",
+   "salida": "2027-06-06",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 150.0,
+   "chd1": {
+    "precio": 75.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "royalton-punta-cana-2027-06-04-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-06-11",
+   "salida": "2027-06-13",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 120.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "occidental-punta-cana-2027-06-11-2n"
+  },
+  {
+   "hotel": "sunscape-coco-punta-cana",
+   "entrada": "2027-06-18",
+   "salida": "2027-06-20",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 145.0,
+   "chd1": {
+    "precio": 50.0
+   },
+   "chd2": {
+    "precio": 50.0
+   },
+   "id": "sunscape-coco-punta-cana-2027-06-18-2n"
+  },
+  {
+   "hotel": "coral-costa-caribe",
+   "entrada": "2027-06-25",
+   "salida": "2027-06-27",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 115.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 0-8 años"
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "coral-costa-caribe-2027-06-25-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-07-02",
+   "salida": "2027-07-04",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-07-02-2n"
+  },
+  {
+   "hotel": "grand-palladium-palace",
+   "entrada": "2027-07-02",
+   "salida": "2027-07-04",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 170.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-12 años"
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "grand-palladium-palace-2027-07-02-2n"
+  },
+  {
+   "hotel": "lopesan-caoba-lagoon",
+   "entrada": "2027-07-02",
+   "salida": "2027-07-04",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 226.0,
+   "chd1": {
+    "precio": 113.0
+   },
+   "chd2": {
+    "precio": 113.0
+   },
+   "id": "lopesan-caoba-lagoon-2027-07-02-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-07-02",
+   "salida": "2027-07-04",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 68.0
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "occidental-punta-cana-2027-07-02-2n"
+  },
+  {
+   "hotel": "santo-domingo-bay",
+   "entrada": "2027-07-02",
+   "salida": "2027-07-04",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 101.0,
+   "chd1": {
+    "precio": 51.0
+   },
+   "chd2": {
+    "precio": 51.0
+   },
+   "id": "santo-domingo-bay-2027-07-02-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-07-09",
+   "salida": "2027-07-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-07-09-2n"
+  },
+  {
+   "hotel": "coral-costa-caribe",
+   "entrada": "2027-07-09",
+   "salida": "2027-07-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 115.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 0-8 años"
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "coral-costa-caribe-2027-07-09-2n"
+  },
+  {
+   "hotel": "family-selection-grand-palladium-select-bavaro",
+   "entrada": "2027-07-09",
+   "salida": "2027-07-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 235.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "id": "family-selection-grand-palladium-select-bavaro-2027-07-09-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-07-09",
+   "salida": "2027-07-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 68.0
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "occidental-punta-cana-2027-07-09-2n"
+  },
+  {
+   "hotel": "sunscape-coco-punta-cana",
+   "entrada": "2027-07-09",
+   "salida": "2027-07-11",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 145.0,
+   "chd1": {
+    "precio": 50.0
+   },
+   "chd2": {
+    "precio": 50.0
+   },
+   "id": "sunscape-coco-punta-cana-2027-07-09-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-07-16",
+   "salida": "2027-07-18",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-07-16-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-07-23",
+   "salida": "2027-07-25",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-07-23-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-07-23",
+   "salida": "2027-07-25",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 68.0
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "occidental-punta-cana-2027-07-23-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-07-30",
+   "salida": "2027-08-01",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-07-30-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-07-30",
+   "salida": "2027-08-01",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 68.0
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "occidental-punta-cana-2027-07-30-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-08-06",
+   "salida": "2027-08-08",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 102.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-08-06-2n"
+  },
+  {
+   "hotel": "grand-bavaro-princess",
+   "entrada": "2027-08-06",
+   "salida": "2027-08-08",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 8600.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "grand-bavaro-princess-2027-08-06-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-08-06",
+   "salida": "2027-08-08",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 68.0
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "occidental-punta-cana-2027-08-06-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-08-13",
+   "salida": "2027-08-15",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 112.0,
+   "chd1": {
+    "precio": 60.0
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-08-13-2n"
+  },
+  {
+   "hotel": "grand-palladium-punta-cana",
+   "entrada": "2027-08-14",
+   "salida": "2027-08-16",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 168.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-12 años"
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "grand-palladium-punta-cana-2027-08-14-2n"
+  },
+  {
+   "hotel": "sunscape-coco-punta-cana",
+   "entrada": "2027-08-14",
+   "salida": "2027-08-16",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 148.0,
+   "chd1": {
+    "precio": 50.0
+   },
+   "chd2": {
+    "precio": 50.0
+   },
+   "id": "sunscape-coco-punta-cana-2027-08-14-2n"
+  },
+  {
+   "hotel": "family-selection-grand-palladium-select-bavaro",
+   "entrada": "2027-08-20",
+   "salida": "2027-08-22",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 211.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis 3-17 años"
+   },
+   "id": "family-selection-grand-palladium-select-bavaro-2027-08-20-2n"
+  },
+  {
+   "hotel": "iberostar-selection-coral-bavaro",
+   "entrada": "2027-08-20",
+   "salida": "2027-08-22",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 171.0,
+   "id": "iberostar-selection-coral-bavaro-2027-08-20-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-08-20",
+   "salida": "2027-08-22",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-08-20-2n"
+  },
+  {
+   "hotel": "royalton-punta-cana",
+   "entrada": "2027-08-20",
+   "salida": "2027-08-22",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 145.0,
+   "chd1": {
+    "precio": 73.0
+   },
+   "chd2": {
+    "precio": 73.0
+   },
+   "id": "royalton-punta-cana-2027-08-20-2n"
+  },
+  {
+   "hotel": "caribe-deluxe-princess",
+   "entrada": "2027-08-27",
+   "salida": "2027-08-29",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 6900.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "caribe-deluxe-princess-2027-08-27-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-08-27",
+   "salida": "2027-08-29",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-08-27-2n"
+  },
+  {
+   "hotel": "dreams-flora",
+   "entrada": "2027-08-27",
+   "salida": "2027-08-29",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 167.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "dreams-flora-2027-08-27-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-08-27",
+   "salida": "2027-08-29",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 100.0,
+   "chd1": {
+    "precio": 40.0
+   },
+   "chd2": {
+    "precio": 25.0
+   },
+   "id": "occidental-caribe-2027-08-27-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-08-27",
+   "salida": "2027-08-29",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-08-27-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-09-03",
+   "salida": "2027-09-05",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-09-03-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-09-10",
+   "salida": "2027-09-12",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-09-10-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-09-10",
+   "salida": "2027-09-12",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-09-10-2n"
+  },
+  {
+   "hotel": "sunscape-coco-punta-cana",
+   "entrada": "2027-09-10",
+   "salida": "2027-09-12",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 50.0
+   },
+   "chd2": {
+    "precio": 50.0
+   },
+   "id": "sunscape-coco-punta-cana-2027-09-10-2n"
+  },
+  {
+   "hotel": "grand-bavaro-princess",
+   "entrada": "2027-09-17",
+   "salida": "2027-09-19",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 7850.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "grand-bavaro-princess-2027-09-17-2n"
+  },
+  {
+   "hotel": "santo-domingo-bay",
+   "entrada": "2027-09-17",
+   "salida": "2027-09-19",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 94.0,
+   "chd1": {
+    "precio": 47.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "santo-domingo-bay-2027-09-17-2n"
+  },
+  {
+   "hotel": "grand-palladium-palace",
+   "entrada": "2027-09-24",
+   "salida": "2027-09-26",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 152.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-12 años"
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "grand-palladium-palace-2027-09-24-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-09-24",
+   "salida": "2027-09-26",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 100.0,
+   "chd1": {
+    "precio": 40.0
+   },
+   "chd2": {
+    "precio": 25.0
+   },
+   "id": "occidental-caribe-2027-09-24-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-10-01",
+   "salida": "2027-10-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-10-01-2n"
+  },
+  {
+   "hotel": "grand-bavaro-princess",
+   "entrada": "2027-10-01",
+   "salida": "2027-10-03",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 7850.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "grand-bavaro-princess-2027-10-01-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-10-01",
+   "salida": "2027-10-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 100.0,
+   "chd1": {
+    "precio": 50.0
+   },
+   "id": "occidental-caribe-2027-10-01-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-10-01",
+   "salida": "2027-10-03",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-10-01-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-10-08",
+   "salida": "2027-10-10",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-10-08-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-10-08",
+   "salida": "2027-10-10",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 100.0,
+   "chd1": {
+    "precio": 40.0
+   },
+   "chd2": {
+    "precio": 25.0
+   },
+   "id": "occidental-caribe-2027-10-08-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-10-15",
+   "salida": "2027-10-17",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-10-15-2n"
+  },
+  {
+   "hotel": "occidental-punta-cana",
+   "entrada": "2027-10-15",
+   "salida": "2027-10-17",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 110.0,
+   "chd1": {
+    "precio": 55.0
+   },
+   "chd2": {
+    "precio": 55.0
+   },
+   "id": "occidental-punta-cana-2027-10-15-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-10-22",
+   "salida": "2027-10-24",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-10-22-2n"
+  },
+  {
+   "hotel": "dreams-flora",
+   "entrada": "2027-10-22",
+   "salida": "2027-10-24",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 167.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "dreams-flora-2027-10-22-2n"
+  },
+  {
+   "hotel": "lopesan-costa-bavaro",
+   "entrada": "2027-10-22",
+   "salida": "2027-10-24",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 216.0,
+   "tpl": 195.0,
+   "sgl": 324.0,
+   "chd1": {
+    "precio": 108.0
+   },
+   "chd2": {
+    "precio": 108.0
+   },
+   "id": "lopesan-costa-bavaro-2027-10-22-2n"
+  },
+  {
+   "hotel": "coral-costa-caribe",
+   "entrada": "2027-11-05",
+   "salida": "2027-11-07",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 115.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 0-8 años"
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "coral-costa-caribe-2027-11-05-2n"
+  },
+  {
+   "hotel": "grand-palladium-punta-cana",
+   "entrada": "2027-11-05",
+   "salida": "2027-11-07",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 139.0,
+   "chd1": {
+    "noAplica": true
+   },
+   "chd2": {
+    "noAplica": true
+   },
+   "id": "grand-palladium-punta-cana-2027-11-05-2n"
+  },
+  {
+   "hotel": "grand-palladium-select-bavaro",
+   "entrada": "2027-11-05",
+   "salida": "2027-11-07",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 165.0,
+   "tpl": 160.0,
+   "sgl": 233.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 3-12 años"
+   },
+   "chd2": {
+    "precio": 82.0
+   },
+   "id": "grand-palladium-select-bavaro-2027-11-05-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-11-06",
+   "salida": "2027-11-08",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 106.0,
+   "chd2": {
+    "precio": 60.0
+   },
+   "id": "casa-marina-2027-11-06-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-11-12",
+   "salida": "2027-11-14",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-11-12-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-11-19",
+   "salida": "2027-11-21",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-11-19-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-11-19",
+   "salida": "2027-11-21",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-11-19-2n"
+  },
+  {
+   "hotel": "caribe-deluxe-princess",
+   "entrada": "2027-11-26",
+   "salida": "2027-11-28",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 7030.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "caribe-deluxe-princess-2027-11-26-2n"
+  },
+  {
+   "hotel": "lopesan-caoba-lagoon",
+   "entrada": "2027-11-26",
+   "salida": "2027-11-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 201.0,
+   "chd1": {
+    "precio": 100.5
+   },
+   "chd2": {
+    "precio": 100.0
+   },
+   "id": "lopesan-caoba-lagoon-2027-11-26-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-11-26",
+   "salida": "2027-11-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-11-26-2n"
+  },
+  {
+   "hotel": "royalton-splash-punta-cana",
+   "entrada": "2027-11-26",
+   "salida": "2027-11-28",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 135.0,
+   "chd1": {
+    "precio": 67.5
+   },
+   "chd2": {
+    "precio": 67.5
+   },
+   "id": "royalton-splash-punta-cana-2027-11-26-2n"
+  },
+  {
+   "hotel": "caribe-deluxe-princess",
+   "entrada": "2027-12-03",
+   "salida": "2027-12-05",
+   "noches": 2,
+   "moneda": "RD$",
+   "dbl": 7030.0,
+   "chd1": {
+    "precio": 3850.0
+   },
+   "chd2": {
+    "precio": 3850.0
+   },
+   "id": "caribe-deluxe-princess-2027-12-03-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-12-03",
+   "salida": "2027-12-05",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-12-03-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-12-03",
+   "salida": "2027-12-05",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-12-03-2n"
+  },
+  {
+   "hotel": "coral-costa-caribe",
+   "entrada": "2027-12-04",
+   "salida": "2027-12-05",
+   "noches": 1,
+   "moneda": "USD",
+   "dbl": 115.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis 0-8 años"
+   },
+   "chd2": {
+    "precio": 68.0
+   },
+   "id": "coral-costa-caribe-2027-12-04-1n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-12-10",
+   "salida": "2027-12-12",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-12-10-2n"
+  },
+  {
+   "hotel": "occidental-caribe",
+   "entrada": "2027-12-10",
+   "salida": "2027-12-12",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 105.0,
+   "chd1": {
+    "precio": 43.0
+   },
+   "chd2": {
+    "precio": 27.0
+   },
+   "id": "occidental-caribe-2027-12-10-2n"
+  },
+  {
+   "hotel": "casa-marina",
+   "entrada": "2027-12-17",
+   "salida": "2027-12-19",
+   "noches": 2,
+   "moneda": "USD",
+   "dbl": 96.0,
+   "chd1": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "chd2": {
+    "gratis": true,
+    "texto": "gratis"
+   },
+   "id": "casa-marina-2027-12-17-2n"
+  }
+ ],
+ "hoteles": {
+  "caribe-deluxe-princess": {
+   "nombre": "Caribe Deluxe Princess",
+   "zona": "punta-cana",
+   "moneda": "RD$"
+  },
+  "grand-bavaro-princess": {
+   "nombre": "Grand Bávaro Princess",
+   "zona": "punta-cana",
+   "moneda": "RD$"
+  },
+  "dreams-flora": {
+   "nombre": "Dreams Flora",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "dreams-onyx": {
+   "nombre": "Dreams Onyx",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "dreams-royal-beach": {
+   "nombre": "Dreams Royal Beach",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "family-selection-grand-palladium-select-bavaro": {
+   "nombre": "Family Selection at Grand Palladium Select Bávaro",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "grand-palladium-select-bavaro": {
+   "nombre": "Grand Palladium Select Bávaro",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "grand-palladium-punta-cana": {
+   "nombre": "Grand Palladium Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "grand-palladium-palace": {
+   "nombre": "Grand Palladium Palace",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "hard-rock-punta-cana": {
+   "nombre": "Hard Rock Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "hyatt-vivid-punta-cana": {
+   "nombre": "Hyatt Vivid Punta Cana",
+   "zona": "punta-cana",
+   "lugar": "Cabeza de Toro",
+   "moneda": "USD"
+  },
+  "iberostar-selection-coral-bavaro": {
+   "nombre": "Iberostar Selection Coral Bávaro",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "lopesan-caoba-lagoon": {
+   "nombre": "Lopesan Caoba Lagoon",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "lopesan-costa-bavaro": {
+   "nombre": "Lopesan Costa Bávaro",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "moon-palace-the-grand-punta-cana": {
+   "nombre": "Moon Palace The Grand Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "nickelodeon-punta-cana": {
+   "nombre": "Nickelodeon Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "occidental-caribe": {
+   "nombre": "Occidental Caribe",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "occidental-punta-cana": {
+   "nombre": "Occidental Punta Cana",
+   "zona": "punta-cana",
+   "lugar": "Bávaro",
+   "moneda": "USD"
+  },
+  "ocean-blue-sand": {
+   "nombre": "Ocean Blue & Sand",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "royalton-chic-punta-cana": {
+   "nombre": "Royalton Chic Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "royalton-hideaway-punta-cana": {
+   "nombre": "Royalton Hideaway Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "royalton-punta-cana": {
+   "nombre": "Royalton Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "royalton-splash-punta-cana": {
+   "nombre": "Royalton Splash Punta Cana",
+   "zona": "punta-cana",
+   "moneda": "USD"
+  },
+  "sunscape-coco-punta-cana": {
+   "nombre": "Sunscape Coco Punta Cana",
+   "zona": "punta-cana",
+   "lugar": "Cabeza de Toro",
+   "moneda": "USD"
+  },
+  "coral-costa-caribe": {
+   "nombre": "Coral Costa Caribe",
+   "zona": "juan-dolio",
+   "lugar": "Juan Dolio",
+   "moneda": "USD"
+  },
+  "hodelpa-garden-suites": {
+   "nombre": "Hodelpa Garden Suites",
+   "zona": "juan-dolio",
+   "lugar": "Juan Dolio",
+   "moneda": "USD"
+  },
+  "santo-domingo-bay": {
+   "nombre": "Santo Domingo Bay",
+   "zona": "juan-dolio",
+   "lugar": "Boca Chica",
+   "moneda": "USD"
+  },
+  "casa-marina": {
+   "nombre": "Casa Marina",
+   "zona": "puerto-plata",
+   "lugar": "Sosúa",
+   "moneda": "USD"
+  },
+  "emotions-puerto-plata": {
+   "nombre": "Emotions by Hodelpa Puerto Plata",
+   "zona": "puerto-plata",
+   "lugar": "Playa Dorada",
+   "moneda": "USD"
+  }
+ }
+}

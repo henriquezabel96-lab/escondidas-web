@@ -404,6 +404,8 @@
       L = ['Hola, quiero separar mi cupo.', 'Código: ' + v('codigo'), 'Excursión: ' + r.exc.nombre + ' (' + r.exc.fechaTexto + ')', 'Sale desde: ' + r.sal.ciudad,
         'Personas: ' + personasTxt(r.ad, r.ni) + edades, 'Total: ' + rd(r.total) + (r.ni && !r.exc.precioNino ? ' + niños' : ''),
         'Depósito para separar: ' + rd(r.dep), 'Resto: ' + (r.pagos === 1 ? '1 pago' : r.pagos + ' pagos'), 'Pago del depósito: ' + v('pago_deposito'), 'Nombre: ' + v('nombre')];
+    } else if (tipo === 'itinerario' && f._mensaje) {
+      L = f._mensaje();
     } else if (tipo === 'hotel') {
       L = ['Hola, quiero cotizar ' + (v('hotel') ? v('hotel') : 'un hotel') + '.', 'Entrada: ' + fechaCorta(v('entrada')), 'Salida: ' + fechaCorta(v('salida')),
         'Adultos: ' + v('adultos'), ninos ? 'Niños: ' + ninos + edades : '', 'Nombre: ' + v('nombre'), v('comentario') ? 'Comentario: ' + v('comentario') : ''];
@@ -435,7 +437,8 @@
     if (sig && !sig.hidden) { sig.click(); return; }
     var malo = validar(f);
     if (malo) { if (f._irA) f._irA(malo); malo.focus(); return; }
-    if (f.elements.codigo) f.elements.codigo.value = codigoReserva((f._resumen && f._resumen.exc.codigo) || 'WEB');
+    if (f.elements.codigo) f.elements.codigo.value = codigoReserva((f._resumen && f._resumen.exc.codigo) || f.getAttribute('data-prefijo') || 'WEB');
+    if (f._antesDeEnviar) f._antesDeEnviar();
     var texto = mensajeWa(f);
     var boton = $('button[type="submit"]', f), original = boton.innerHTML;
     boton.disabled = true;

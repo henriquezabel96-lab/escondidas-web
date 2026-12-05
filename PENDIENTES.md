@@ -4,11 +4,18 @@ El sitio está en versión final (`borrador: false` en `contenido/datos.mjs`) y 
 https://escondidasmultiservices.com. Para revisar con los recuadros punteados de datos
 pendientes: `BORRADOR=1 node build.mjs`.
 
-Última revisión: 30 de noviembre de 2026.
+Última revisión: 5 de diciembre de 2026.
 
 ---
 
 ## Lo que falta de verdad (bloquea a un cliente)
+
+### Arma tu viaje (5 dic)
+- [ ] Crear el secreto `HOJA_BLOQUEOS_ID` en GitHub (ver README, "Arma tu viaje"). Sin eso, las fechas no se actualizan solas: la web se queda con las del 5 de diciembre
+- [ ] Confirmar la lista de excursiones que se ofrecen por zona (`viaje.actividades` en `contenido/datos.mjs`). Hoy son sugerencias que se cotizan
+- [ ] Confirmar las ciudades de salida del transporte (`viaje.transporte`)
+- [ ] En Netlify → Forms, activar el aviso por correo del formulario `itinerario`
+- [ ] Dos nombres de la hoja que no se publican porque no está claro qué hotel son: "PALLADIUM PUNTA CANA" y "CARIBE O TROPICAL DELUXE" (hoy solo tienen fechas pasadas)
 
 ### Crucero de Año Nuevo (Costa Pacifica) — sección apagada el 26 nov
 `secciones.cruceros: false` en `contenido/datos.mjs`. Sale del menú, del pie, del mosaico del
