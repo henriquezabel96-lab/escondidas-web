@@ -1,6 +1,7 @@
 // Piezas de interfaz que se repiten entre páginas.
 import { sitio, fotos, PUNTOS_SALIDA } from '../contenido/datos.mjs';
-import { esc, attr, icono, ph, hay, visible, foto, rd, usd, fechaTablero, fechaLarga, diasHasta, wa, BORRADOR, boton } from './ui.mjs';
+import { esc, attr, icono, ph, hay, visible, foto, rd, usd, fechaTablero, fechaLarga, diasHasta, wa, BORRADOR, boton, telPrincipal } from './ui.mjs';
+import { SVG } from './base.mjs';
 
 // ── Encabezado de sección ────────────────────────────────────────────────────
 export function cabeza({ titulo, texto = '', id = '', nivel = 2, clase = '', extra = '' }) {
@@ -39,16 +40,51 @@ export function filaTablero(e) {
 }
 
 export function tablero(lista, { titulo = 'Próximas salidas', id = 'salidas', pie = '' } = {}) {
-  const filas = lista.filter(visible);
-  return `<div class="tablero" role="region" aria-labelledby="${id}-titulo">
-    <div class="tablero__cab">
-      <h2 class="t-seccion" id="${id}-titulo">${titulo}</h2>
-      <p class="tablero__nota">Salidas en guagua desde Santiago y Puerto Plata</p>
-    </div>
-    <div class="tablero__cols" aria-hidden="true"><span>Fecha</span><span>Destino</span><span>Sale desde</span><span>Precio</span><span>Estado</span><span></span></div>
-    <ol class="tablero__filas">${filas.map((e) => filaTablero(e)).join('')}</ol>
+  const tarjetas = lista.filter(visible);
+  return `<div class="salidas" role="region" aria-labelledby="${id}-titulo">
+    <h2 class="section-heading" id="${id}-titulo">${titulo}</h2>
+    <div class="departures-grid" data-revelar-grupo>${tarjetas.map((e) => tarjetaSalida(e)).join('')}</div>
     ${pie}
   </div>`;
+}
+
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export function tarjetaSalida(e) {
+  const activa = e.estado === 'activa';
+  const f = e.fecha ? new Date(`${e.fecha}T12:00:00Z`) : null;
+  const tag = f ? `Sale ${f.getUTCDate()} de ${MESES_LARGOS[f.getUTCMonth()]}` : e.fechaAprox ? `${e.fechaAprox}, por confirmar` : 'Próximamente';
+  const precios = e.salidas.filter((s) => hay(s.precio));
+  const href = `/excursiones/${e.slug}/`;
+  const estado = activa ? (hay(e.cupos) ? (e.cupos <= 10 ? `Últimos ${e.cupos} cupos` : `Quedan ${e.cupos} cupos`) : 'Cupos disponibles') : 'Fecha y precio por anunciar';
+  return `<article class="departure-card${e.pendiente ? ' fila--pend' : ''}">
+    <a class="card-photo-wrap" href="${href}" tabindex="-1" aria-hidden="true">
+      ${foto(e.foto, { sizes: '(min-width: 1180px) 290px, (min-width: 760px) 45vw, 92vw' })}
+      <span class="tag-mint">${esc(tag)}</span>
+    </a>
+    <div class="departure-body">
+      <h3 class="card-title"><a href="${href}">${esc(e.nombre)}</a></h3>
+      <p class="card-copy">${esc(e.resumen)}</p>
+      <div class="departure-prices">
+        ${
+          precios.length
+            ? precios
+                .map(
+                  (s) => `<div class="price-row"><span data-dato="salidas:${e.slug}:precio_${s.id.replace('-', '_')}" data-formato="rd">${rd(s.precio)}</span><span class="price-desde">desde</span><span class="price-city">${SVG.avion}${esc(s.ciudad)}</span></div>`
+                )
+                .join('')
+            : '<div class="price-row"><span class="price-desde">Precio por anunciar</span></div>'
+        }
+        <p class="departure-status"${activa ? ` data-dato="salidas:${e.slug}:cupos" data-formato="estado"` : ''}>${estado}</p>
+      </div>
+      <div class="departure-cta">
+        ${
+          activa
+            ? `<a href="/reservar/?excursion=${e.slug}" class="btn-pill btn-teal btn-card-full"><span>Reservar ahora</span>${SVG.flecha}</a>`
+            : `<a href="${href}#avisame" class="btn-pill btn-white-outline btn-card-full"><span>Avísame</span>${SVG.flecha}</a>`
+        }
+      </div>
+    </div>
+  </article>`;
 }
 
 // ── Boleto con precios por punto de salida ───────────────────────────────────
@@ -94,32 +130,33 @@ export const enlaceFlecha = (texto, href, extra = '') => `<a class="enlace-flech
 // ── Pasos para reservar ──────────────────────────────────────────────────────
 export function pasos({ deposito = 1000, conEnlace = true, items: propios = null } = {}) {
   const items = propios || [
-    ['Reserva tu cupo', 'Llena la reserva en la web o escríbenos por WhatsApp con el viaje y cuántos van.'],
-    [`Separa con ${rd(deposito)}`, 'Haces el depósito por persona y te enviamos el comprobante con el cupo a tu nombre.'],
-    ['Paga el resto en partes', 'Abonas a tu ritmo, siempre antes de la fecha del viaje. Antes de salir te mandamos hora y punto de encuentro.'],
+    ['Elige tu viaje', 'Excursión en grupo o hotel según tus fechas.'],
+    ['Separa tu cupo', `Paga ${rd(deposito)} por persona y tu lugar queda asegurado.`],
+    ['Paga en cuotas', 'Coordina el resto del pago a tu ritmo, sin estrés.'],
+    ['Confirma y viaja', 'Recibes tu código de reserva por WhatsApp.'],
   ];
-  return `<ol class="pasos">
+  return `<div class="steps-grid steps-grid--${items.length}" data-revelar-grupo>
     ${items
       .map(
-        ([t, d], i) => `<li class="paso-item">
-        <span class="paso-item__n" aria-hidden="true">${i + 1}</span>
-        <h3 class="paso-item__t">${esc(t)}</h3>
-        <p>${esc(d)}</p>
-      </li>`
+        ([t, d], i) => `<div class="step-item">
+        <div class="step-circle" aria-hidden="true">${i + 1}</div>
+        <h3 class="step-title">${esc(t)}</h3>
+        <p class="step-copy">${esc(d)}</p>
+      </div>`
       )
       .join('')}
-  </ol>
+  </div>
   ${conEnlace ? `<p class="pasos__mas"><a class="enlace" href="/como-reservar/">Formas de pago y condiciones</a></p>` : ''}`;
 }
 
 // ── Preguntas frecuentes ─────────────────────────────────────────────────────
-export function faq(items, { id = 'preguntas' } = {}) {
+export function faq(items, { id = 'preguntas', abrir = false } = {}) {
   const lista = items.filter((x) => hay(x.r) || BORRADOR);
-  const html = `<div class="faq" id="${id}">${lista
+  const html = `<div class="faq-list" id="${id}">${lista
     .map(
-      (x) => `<details class="faq__item">
-      <summary><span>${esc(x.p)}</span>${icono('mas', 'faq__ico')}</summary>
-      <div class="faq__r">${hay(x.r) ? `<p>${esc(x.r)}</p>` : ph(null, x.pendiente || 'Respuesta por confirmar', { bloque: true })}</div>
+      (x, i) => `<details class="faq-item"${abrir && i === 0 ? ' open' : ''}>
+      <summary class="faq-trigger"><span>${esc(x.p)}</span>${SVG.mas}</summary>
+      <div class="faq-answer">${hay(x.r) ? `<p>${esc(x.r)}</p>` : ph(null, x.pendiente || 'Respuesta por confirmar', { bloque: true })}</div>
     </details>`
     )
     .join('')}</div>`;
@@ -135,25 +172,18 @@ export function faq(items, { id = 'preguntas' } = {}) {
 }
 
 // ── Cierre con llamado a la acción ───────────────────────────────────────────
-export function cierre({ titulo = '¿Pa’ dónde vamos?', texto = 'Escríbenos y te mandamos opciones y precios hoy mismo.', accion = '' } = {}) {
-  return `<section class="cierre tema-oscuro" aria-labelledby="cierre-t">
-    <div class="cont cierre__in">
-      <h2 class="cierre__t" id="cierre-t">${esc(titulo)}</h2>
-      <p class="t-lead">${esc(texto)}</p>
-      <div class="cierre__acciones">
+export function cierre({ titulo = '¿Listo para tu próxima aventura?', texto = 'Escríbenos por WhatsApp y te ayudamos a reservar tu excursión o hotel.', accion = '', fotoFondo = 'saona-playa' } = {}) {
+  return `<section class="contact-section" aria-labelledby="cierre-t">
+    ${foto(fotoFondo, { clase: 'contact-bg', sizes: '100vw', alt: '' })}
+    <div class="contact-card">
+      <h2 class="contact-heading" id="cierre-t">${esc(titulo)}</h2>
+      <p class="contact-copy">${esc(texto)}</p>
+      <div class="contact-actions">
         ${accion}
-        ${sitio.whatsapp
-          .map((w, i) =>
-            boton(w.visible, wa('Hola, quiero información de un viaje.', w.numero), {
-              estilo: i === 0 && !accion ? 'arena' : 'borde',
-              ico: 'whatsapp',
-              externo: true,
-              clase: 'btn--grande',
-            })
-          )
-          .join('')}
+        <a href="${wa('Hola, quiero información de un viaje.')}" target="_blank" rel="noopener" class="btn-pill btn-teal">${SVG.chat}<span>Reservar por WhatsApp</span></a>
+        <a href="tel:+1${telPrincipal.numero.slice(1)}" class="btn-pill btn-white-outline">${SVG.tel}<span>Llamar al ${telPrincipal.visible}</span></a>
       </div>
-      <p class="cierre__correo">O escribe a <a href="mailto:${sitio.correo}">${sitio.correo}</a></p>
+      <p class="contact-mail">O escribe a <a href="mailto:${sitio.correo}">${sitio.correo}</a></p>
     </div>
   </section>`;
 }
@@ -170,23 +200,22 @@ export function credito(slug) {
 }
 
 // ── Tarjetas ─────────────────────────────────────────────────────────────────
-export function tarjetaHotel(h, zonas, { sizes = '(min-width: 1100px) 300px, (min-width: 700px) 45vw, 82vw', h3 = true } = {}) {
+export function tarjetaHotel(h, zonas, { sizes = '(min-width: 1100px) 560px, (min-width: 760px) 45vw, 86vw', h3 = true } = {}) {
   const tag = h3 ? 'h3' : 'h2';
   const o = h.oferta;
   // un hotel sin precio propio solo se publica por su oferta: desaparece cuando vence
   const soloOferta = o && !hay(h.desde);
-  const sello = o ? `<span class="sello sello--oferta" data-vence="${o.vence}">Oferta</span>` : h.destacado ? '<span class="sello">Oferta destacada</span>' : '';
   const sinOferta = hay(h.desde) ? `Desde <strong>${usd(h.desde)}</strong> por noche` : BORRADOR ? ph(null, 'Precio desde US$ por confirmar') : 'Cotiza con tus fechas';
   const precio = o
-    ? `<span class="tarjeta-hotel__precio"><span data-vence="${o.vence}"><strong>${esc(o.resumen)}</strong></span>${soloOferta ? '' : `<span data-vencida hidden>${sinOferta}</span>`}</span>`
-    : `<span class="tarjeta-hotel__precio" data-dato="hoteles:${h.slug}:desde_usd" data-formato="desde-usd">${sinOferta}</span>`;
-  const linea = o ? `<span class="tarjeta-hotel__plan" data-vence="${o.vence}">${esc(o.titulo)}</span>` : h.plan ? `<span class="tarjeta-hotel__plan">${esc(h.plan)}</span>` : '';
-  return `<article class="tarjeta-hotel" data-zona="${h.zona}"${soloOferta ? ` data-vence="${o.vence}"` : ''}>
-    <a class="tarjeta-hotel__enlace" href="/hoteles/${h.slug}/">
-      <div class="tarjeta-hotel__media">${foto(h.fotoTarjeta || h.foto, { sizes })}${sello}</div>
-      <div class="tarjeta-hotel__txt">
-        <span class="tarjeta-hotel__zona">${esc(h.lugar)}</span>
-        <${tag} class="tarjeta-hotel__nombre">${esc(h.nombre)}</${tag}>
+    ? `<p class="hotel-price"><span data-vence="${o.vence}">${esc(o.resumen)}</span>${soloOferta ? '' : `<span data-vencida hidden>${sinOferta}</span>`}</p>`
+    : `<p class="hotel-price" data-dato="hoteles:${h.slug}:desde_usd" data-formato="desde-usd">${sinOferta}</p>`;
+  const linea = o ? `<p class="hotel-detail" data-vence="${o.vence}">${esc(o.titulo)}</p>` : h.plan ? `<p class="hotel-detail">${esc(h.plan)}</p>` : '';
+  return `<article class="hotel-card tarjeta-hotel" data-zona="${h.zona}"${soloOferta ? ` data-vence="${o.vence}"` : ''}>
+    <a class="hotel-link" href="/hoteles/${h.slug}/">
+      <div class="hotel-photo-wrap">${foto(h.fotoTarjeta || h.foto, { sizes })}</div>
+      <div class="hotel-body">
+        <span class="tag-neutral">${esc(h.lugar)}</span>
+        <${tag} class="hotel-title">${esc(h.nombre)}</${tag}>
         ${linea}
         ${precio}
       </div>
