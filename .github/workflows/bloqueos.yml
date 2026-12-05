@@ -36,14 +36,24 @@ jobs:
       - name: Instalar lector de Excel
         run: pip install openpyxl==3.1.5
 
-      - name: Descargar la hoja
+      - name: Ver si ya está el código de la hoja
+        id: secreto
         env:
           HOJA: ${{ secrets.HOJA_BLOQUEOS_ID }}
         run: |
+          # Sin el secreto no hay nada que hacer: se avisa en el registro, sin mandar correos cada 4 horas.
           if [ -z "$HOJA" ]; then
-            echo "::error::Falta el secreto HOJA_BLOQUEOS_ID (Settings → Secrets and variables → Actions)."
-            exit 1
+            echo "::warning::Falta el secreto HOJA_BLOQUEOS_ID (Settings → Secrets and variables → Actions). La web sigue con la última copia."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=si" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Descargar la hoja
+        if: steps.secreto.outputs.hay == 'si'
+        env:
+          HOJA: ${{ secrets.HOJA_BLOQUEOS_ID }}
+        run: |
           curl -sSfL --retry 3 --retry-delay 20 --max-time 90 \
             -o "$RUNNER_TEMP/hoja.xlsx" \
             "https://docs.google.com/spreadsheets/d/$HOJA/export?format=xlsx"
@@ -53,6 +63,7 @@ jobs:
           fi
 
       - name: Revisar la hoja
+        if: steps.secreto.outputs.hay == 'si'
         id: revisar
         run: |
           set +e
@@ -74,7 +85,7 @@ jobs:
           fi
 
       - name: Avisar
-        if: steps.revisar.outputs.codigo != '0'
+        if: steps.secreto.outputs.hay == 'si' && steps.revisar.outputs.codigo != '0'
         run: |
           echo "::error::Revisa el paso «Revisar la hoja»: ahí dice qué no se pudo publicar."
           exit 1
