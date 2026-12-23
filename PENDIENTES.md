@@ -38,14 +38,15 @@ Hoy solo se ve el flyer. Se van completando poco a poco, una por una, según Ped
 - [ ] Tierra Tropical: fecha exacta y precio
 - [ ] Agregar sus filas a la pestaña "salidas" de la hoja (ids: ballenas-cayo-levantado, cayo-arena, montecristi, tierra-tropical, el-dorado-park)
 
-### Ofertas de hotel (cambiadas el 30 nov)
-Hay 12: 7 de fecha fija en diciembre, las 2 de Puerto Plata hasta el 23 dic y 3 Princess hasta el 28 mar.
-Cada tarjeta se esconde sola al vencer (y el filtro por zona ya no la vuelve a mostrar). Al quitar una oferta
-de `hoteles`, su slug va a `hotelesRetirados` en `contenido/datos.mjs` para que el enlace lleve a /hoteles/.
+### Ofertas de hotel (cambiadas el 23 dic)
+5 de febrero (12 al 14, habitación doble), 4 de Navidad/Año Nuevo, 3 Princess hasta el 28 mar, las 2 de Puerto Plata
+hasta el 23 dic y 4 day pass (sección aparte en /hoteles/, `tipo: 'day-pass'`, no vencen solos).
+Cada tarjeta con `vence` se esconde sola. Al quitar una oferta, su slug va a `hotelesRetirados`.
+- [ ] Blue Bay (day pass): el flyer dice "01 de enero hasta el 23 de diciembre" sin año. Confirmar la tarifa de 2027
+- [ ] Emotions (day pass): el flyer habla de "recibimiento navideño". Confirmar hasta cuándo vale
 - [ ] Princess (mercado local): el flyer dice "precio por persona" pero no "por noche". Confirmar con el mayorista;
       si es por noche, agregar "por noche" en `unidad` y en el `resumen` de los tres
 - [ ] 1 de febrero: cambiar el "Desde" de los tres Princess (el precio de enero deja de aplicar)
-- [ ] 5 y 12 de diciembre: ya no quedarán las ofertas de fecha fija; subir las de la semana
 - Los flyers Princess traían "DR$" en la primera fila; en la web salen corregidos a "RD$"
 
 ### Excursión Macao (17 de enero)

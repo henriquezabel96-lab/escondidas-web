@@ -39,11 +39,15 @@ export function formHotel({ hotel = '', titulo = 'Cotiza este hotel', id = 'coti
   </form>`;
 }
 
+// `data-vence` solo si la oferta tiene fecha de fin
+const vence = (o) => (o.vence ? ` data-vence="${o.vence}"` : '');
+const esPase = (h) => h.tipo === 'day-pass';
+
 // Precios de la oferta. `moneda: 'RD$'` para tarifas en pesos (por defecto US$).
 // Con `columnas` (p. ej. ['Doble', 'Sencilla']) cada fila es [fechas, valor1, valor2, venceFila?] y sale como tabla;
 // si la fila trae `venceFila` (AAAA-MM-DD), esa fila se esconde sola cuando pasa la fecha.
 function preciosOferta(o) {
-  const m = (v) => (o.moneda === 'RD$' ? rd(v) : usd(v));
+  const m = (v) => (typeof v === 'string' ? esc(v) : o.moneda === 'RD$' ? rd(v) : usd(v));
   if (!o.columnas) return `<div class="oferta-precios">${o.precios.map(([n, v]) => `<div><span>${esc(n)}</span><strong>${m(v)}</strong></div>`).join('')}</div>`;
   const n = o.columnas.length;
   return `<table class="tabla-precios">
@@ -59,21 +63,21 @@ function preciosOferta(o) {
 function seccionOferta(h) {
   const o = h.oferta;
   if (!o) return '';
-  const msg = `Hola, quiero la oferta del ${h.nombre}: ${o.titulo} (${o.resumen}).`;
-  const fin = new Date(o.vence + 'T12:00:00').toLocaleDateString('es-DO', { day: 'numeric', month: 'long' });
+  const msg = esPase(h) ? `Hola, quiero el day pass de ${h.nombre} (${o.resumen}).` : `Hola, quiero la oferta del ${h.nombre}: ${o.titulo} (${o.resumen}).`;
+  const fin = o.vence && new Date(o.vence + 'T12:00:00').toLocaleDateString('es-DO', { day: 'numeric', month: 'long' });
   return `<section class="seccion seccion--arriba-0 tema-claro" aria-labelledby="oferta-t">
-  <div class="cont oferta-hotel" data-vence="${o.vence}">
+  <div class="cont oferta-hotel"${vence(o)}>
     <figure class="oferta-hotel__flyer">
-      ${foto(o.flyer, { sizes: '(min-width: 900px) 420px, 92vw', prioridad: true })}
-      <figcaption><a class="enlace" href="${fotoUrl(o.flyer, 9999)}" target="_blank" rel="noopener">Ver el flyer en grande</a></figcaption>
+      ${foto(o.flyer || h.foto, { sizes: '(min-width: 900px) 420px, 92vw', prioridad: true })}
+      ${o.flyer ? `<figcaption><a class="enlace" href="${fotoUrl(o.flyer, 9999)}" target="_blank" rel="noopener">Ver el flyer en grande</a></figcaption>` : ''}
     </figure>
     <div class="oferta-hotel__txt">
       <h2 class="t-seccion" id="oferta-t">${esc(o.titulo)}</h2>
       ${preciosOferta(o)}
       ${o.unidad ? `<p class="credito">${esc(o.unidad)}</p>` : ''}
       <ul class="lista-check">${[o.vigencia, ...o.condiciones].filter(Boolean).map((c) => `<li>${icono('check')}<span>${esc(c)}</span></li>`).join('')}</ul>
-      <p class="credito">Oferta válida hasta el ${fin} o hasta agotar disponibilidad. Te confirmamos el total por WhatsApp antes de pagar.</p>
-      <div class="acciones">${botonWa('Quiero esta oferta', msg, { estilo: 'pizarra' })}<a class="btn btn--borde" href="#cotizar">Cotizar con mis fechas</a></div>
+      <p class="credito">${fin ? `Oferta válida hasta el ${fin} o hasta agotar disponibilidad.` : 'Sujeto a disponibilidad del hotel para el día que elijas.'} Te confirmamos el total por WhatsApp antes de pagar.</p>
+      <div class="acciones">${botonWa(esPase(h) ? 'Quiero este day pass' : 'Quiero esta oferta', msg, { estilo: 'pizarra' })}${esPase(h) ? '' : '<a class="btn btn--borde" href="#cotizar">Cotizar con mis fechas</a>'}</div>
     </div>
   </div>
   <div class="cont" data-vencida hidden><p class="t-lead">Esta oferta ya terminó. Escríbenos y te decimos qué hay disponible para tus fechas.</p><div class="acciones">${botonWa('Preguntar por WhatsApp', `Hola, quiero cotizar el ${h.nombre}.`, { estilo: 'pizarra' })}</div></div>
@@ -81,6 +85,12 @@ function seccionOferta(h) {
 }
 
 export function listado() {
+  const todos = hoteles;
+  const pases = todos.filter(esPase);
+  return listadoCon(todos.filter((h) => !esPase(h)), pases);
+}
+
+function listadoCon(hoteles, pases) {
   const m = migas([{ texto: 'Inicio', href: '/' }, { texto: 'Hoteles', href: '/hoteles/' }]);
   const conteo = (z) => hoteles.filter((h) => h.zona === z).length;
   const zonasVisibles = zonas.filter((z) => conteo(z.id) > 0);
@@ -90,7 +100,7 @@ export function listado() {
     ${m.html}
     <h1 class="t-titulo">Resorts todo incluido en las mejores playas del país</h1>
     <p class="t-lead">Elige la zona, compara y cotiza con tus fechas. Separas con un depósito y pagas el resto en cuotas antes de la entrada.</p>
-    <div class="acciones"><a class="btn btn--pizarra" href="/arma-tu-viaje/">${icono('calendario')}<span>Buscar hotel por fecha</span></a>${botonWa('Cotizar por WhatsApp', 'Hola, quiero cotizar un hotel.', { estilo: 'borde' })}</div>
+    <div class="acciones"><a class="btn btn--pizarra" href="/arma-tu-viaje/">${icono('calendario')}<span>Buscar hotel por fecha</span></a>${pases.length ? '<a class="btn btn--borde" href="#day-pass">Ver day pass</a>' : ''}${botonWa('Cotizar por WhatsApp', 'Hola, quiero cotizar un hotel.', { estilo: 'borde' })}</div>
   </div>
 </section>
 
@@ -106,6 +116,13 @@ export function listado() {
     ${BORRADOR ? `<p style="margin-top:2rem">${ph(null, 'Agregar más hoteles u ofertas con su foto y su precio')}</p>` : ''}
   </div>
 </section>
+
+${pases.length ? `<section class="seccion seccion--arriba-0 tema-claro" id="day-pass" aria-labelledby="pase-t">
+  <div class="cont">
+    ${cabeza({ titulo: 'Day pass: un día de resort', id: 'pase-t', texto: 'Piscina, playa, almuerzo y bebidas, y vuelves a tu casa el mismo día.' })}
+    <div class="rejilla">${pases.map((h) => tarjetaHotel(h, zonas, { sizes: '(min-width: 1240px) 400px, (min-width: 700px) 45vw, 92vw' })).join('')}</div>
+  </div>
+</section>` : ''}
 
 <section class="seccion tema-bruma" aria-labelledby="ben-t">
   <div class="cont">
@@ -151,13 +168,13 @@ export function ficha(h) {
 <section class="cabecera-pag tema-claro" style="padding-bottom:2rem">
   <div class="cont">
     ${m.html}
-    <div class="chips" style="margin-bottom:1.25rem"><span class="chip">${icono('pin')}${esc(h.lugar)}</span>${h.plan ? `<span class="chip">${icono('cama')}${esc(h.plan)}</span>` : ''}${h.oferta ? `<span class="chip chip--lleno" data-vence="${h.oferta.vence}">Oferta</span>` : ''}</div>
-    <h1 class="t-titulo">${esc(h.nombre)}</h1>
+    <div class="chips" style="margin-bottom:1.25rem"><span class="chip">${icono('pin')}${esc(h.lugar)}</span>${h.plan ? `<span class="chip">${icono('cama')}${esc(h.plan)}</span>` : ''}${h.oferta ? `<span class="chip chip--lleno" ${vence(h.oferta).slice(1)}>${esPase(h) ? 'Day pass' : 'Oferta'}</span>` : ''}</div>
+    <h1 class="t-titulo">${esPase(h) ? 'Day pass ' : ''}${esc(h.nombre)}</h1>
   </div>
 </section>
 
 ${seccionOferta(h)}
-${h.oferta && h.foto === h.oferta.flyer ? '' : `<section class="tema-claro" aria-label="Fotos del hotel">
+${h.oferta && (!h.oferta.flyer || h.foto === h.oferta.flyer) ? '' : `<section class="tema-claro" aria-label="Fotos del hotel">
   <div class="cont">
     <div class="galeria${claseGaleria}">
       <div class="galeria__principal">${foto(h.foto, { sizes: '(min-width: 900px) 50vw, 92vw', prioridad: true })}${credito(h.foto)}</div>
@@ -195,19 +212,19 @@ ${h.oferta && h.foto === h.oferta.flyer ? '' : `<section class="tema-claro" aria
       <div class="ficha__bloque">
         <h2>Cómo reservar${h.oferta ? '' : ' este hotel'}</h2>
         <ul class="lista-check">
-          <li>${icono('check')}<span>Pides la cotización con tus fechas y cuántos van.</span></li>
-          <li>${icono('check')}<span>Te mandamos el total por escrito, con plan e impuestos.</span></li>
-          <li>${icono('check')}<span>Separas con un depósito y completas en cuotas antes de la entrada.</span></li>
+          <li>${icono('check')}<span>${esPase(h) ? 'Nos escribes con el día que quieres ir y cuántos van.' : 'Pides la cotización con tus fechas y cuántos van.'}</span></li>
+          <li>${icono('check')}<span>${esPase(h) ? 'Confirmamos con el hotel y te mandamos el total por escrito.' : 'Te mandamos el total por escrito, con plan e impuestos.'}</span></li>
+          ${esPase(h) ? '' : `<li>${icono('check')}<span>Separas con un depósito y completas en cuotas antes de la entrada.</span></li>`}
         </ul>
       </div>
     </div>
     <div class="ficha__lado">
       ${
         h.oferta
-          ? `<div class="precio-desde" style="margin-bottom:1rem" data-vence="${h.oferta.vence}"><span>${esc(h.oferta.titulo)}</span><strong>${esc(h.oferta.resumen)}</strong></div>`
+          ? `<div class="precio-desde" style="margin-bottom:1rem"${vence(h.oferta)}><span>${esc(h.oferta.titulo)}</span><strong>${esc(h.oferta.resumen)}</strong></div>`
           : `<div class="precio-desde" style="margin-bottom:1rem"><span>Desde, por persona por noche</span><strong data-dato="hoteles:${h.slug}:desde_usd" data-formato="usd">${hay(h.desde) ? usd(h.desde) : BORRADOR ? ph(null, 'US$ por confirmar') : 'Cotiza tus fechas'}</strong></div>`
       }
-      ${formHotel({ hotel: h.nombre })}
+      ${esPase(h) ? '' : formHotel({ hotel: h.nombre })}
     </div>
   </div>
 </section>
@@ -232,7 +249,7 @@ ${
 ${cierre()}`;
   return pagina({
     ruta: `/hoteles/${h.slug}/`,
-    titulo: `${h.nombre} · ${h.lugar}`,
+    titulo: `${esPase(h) ? 'Day pass ' : ''}${h.nombre} · ${h.lugar}`,
     descripcion: h.oferta
       ? `${h.nombre} (${h.lugar}): ${h.oferta.titulo.toLowerCase()}, ${h.oferta.resumen.charAt(0).toLowerCase() + h.oferta.resumen.slice(1)}. Reserva con Escondidas Multiservices.`
       : `Cotiza el ${h.nombre} (${h.lugar})${h.plan ? `, ${h.plan.toLowerCase()},` : ''} con Escondidas Multiservices. Separa con un depósito y paga en cuotas.`,

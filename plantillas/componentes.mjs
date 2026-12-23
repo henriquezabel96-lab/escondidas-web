@@ -175,13 +175,15 @@ export function tarjetaHotel(h, zonas, { sizes = '(min-width: 1100px) 300px, (mi
   const o = h.oferta;
   // un hotel sin precio propio solo se publica por su oferta: desaparece cuando vence
   const soloOferta = o && !hay(h.desde);
-  const sello = o ? `<span class="sello sello--oferta" data-vence="${o.vence}">Oferta</span>` : h.destacado ? '<span class="sello">Oferta destacada</span>' : '';
+  // sin `vence` la oferta no se esconde sola
+  const dv = o && o.vence ? ` data-vence="${o.vence}"` : '';
+  const sello = o ? `<span class="sello sello--oferta"${dv}>${h.tipo === 'day-pass' ? 'Day pass' : 'Oferta'}</span>` : h.destacado ? '<span class="sello">Oferta destacada</span>' : '';
   const sinOferta = hay(h.desde) ? `Desde <strong>${usd(h.desde)}</strong> por noche` : BORRADOR ? ph(null, 'Precio desde US$ por confirmar') : 'Cotiza con tus fechas';
   const precio = o
-    ? `<span class="tarjeta-hotel__precio"><span data-vence="${o.vence}"><strong>${esc(o.resumen)}</strong></span>${soloOferta ? '' : `<span data-vencida hidden>${sinOferta}</span>`}</span>`
+    ? `<span class="tarjeta-hotel__precio"><span${dv}><strong>${esc(o.resumen)}</strong></span>${soloOferta ? '' : `<span data-vencida hidden>${sinOferta}</span>`}</span>`
     : `<span class="tarjeta-hotel__precio" data-dato="hoteles:${h.slug}:desde_usd" data-formato="desde-usd">${sinOferta}</span>`;
-  const linea = o ? `<span class="tarjeta-hotel__plan" data-vence="${o.vence}">${esc(o.titulo)}</span>` : h.plan ? `<span class="tarjeta-hotel__plan">${esc(h.plan)}</span>` : '';
-  return `<article class="tarjeta-hotel" data-zona="${h.zona}"${soloOferta ? ` data-vence="${o.vence}"` : ''}>
+  const linea = o ? `<span class="tarjeta-hotel__plan"${dv}>${esc(o.titulo)}</span>` : h.plan ? `<span class="tarjeta-hotel__plan">${esc(h.plan)}</span>` : '';
+  return `<article class="tarjeta-hotel" data-zona="${h.zona}"${soloOferta ? dv : ''}>
     <a class="tarjeta-hotel__enlace" href="/hoteles/${h.slug}/">
       <div class="tarjeta-hotel__media">${foto(h.fotoTarjeta || h.foto, { sizes })}${sello}</div>
       <div class="tarjeta-hotel__txt">

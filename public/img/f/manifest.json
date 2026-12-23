@@ -832,5 +832,201 @@
    960
   ],
   "color": "#5c5b5f"
+ },
+ "hotel-wyndham-alltra": {
+  "w": 800,
+  "h": 800,
+  "anchos": [
+   480,
+   800
+  ],
+  "color": "#586f64"
+ },
+ "hotel-dreams-cap-cana": {
+  "w": 800,
+  "h": 800,
+  "anchos": [
+   480,
+   800
+  ],
+  "color": "#7c6d5c"
+ },
+ "hotel-playabachata": {
+  "w": 800,
+  "h": 800,
+  "anchos": [
+   480,
+   800
+  ],
+  "color": "#8b8881"
+ },
+ "hotel-senator": {
+  "w": 800,
+  "h": 800,
+  "anchos": [
+   480,
+   800
+  ],
+  "color": "#506050"
+ },
+ "hotel-dp-sunscape": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#759189"
+ },
+ "hotel-dp-sd-bay": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#807a68"
+ },
+ "hotel-dp-blue-bay": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#727e88"
+ },
+ "hotel-dp-emotions": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#698181"
+ },
+ "hotel-princess-ano-nuevo": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#817f7e"
+ },
+ "hotel-princess-navidad": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#677d7a"
+ },
+ "hotel-riu-bavaro": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#6c7d73"
+ },
+ "hotel-riu-punta-cana": {
+  "w": 960,
+  "h": 720,
+  "anchos": [
+   480,
+   800,
+   960
+  ],
+  "color": "#5b797d"
+ },
+ "flyer-dp-sunscape": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#a1b1b0"
+ },
+ "flyer-dp-sd-bay": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#a8a9a4"
+ },
+ "flyer-dp-blue-bay": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#969fa2"
+ },
+ "flyer-dp-emotions": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#97a7a8"
+ },
+ "flyer-princess-ano-nuevo": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#9fa49f"
+ },
+ "flyer-princess-navidad": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#96a09e"
+ },
+ "flyer-riu-bavaro": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#94a29f"
+ },
+ "flyer-riu-punta-cana": {
+  "w": 1080,
+  "h": 1350,
+  "anchos": [
+   480,
+   800,
+   1080
+  ],
+  "color": "#8a9d9f"
  }
 }
