@@ -52,7 +52,7 @@ export default async (req, ctx) => {
 
 export const config = {
   path: ['/', '/excursiones', '/excursiones/*', '/hoteles', '/hoteles/*', '/paquetes', '/paquetes/', '/cruceros', '/cruceros/*', '/reservar', '/reservar/', '/arma-tu-viaje/', '/como-reservar/', '/contacto/', '/terminos/', '/privacidad/', '/sitemap.xml'],
-  method: ['GET', 'HEAD'],
+  method: ['GET'],
   cache: 'manual',
   onError: 'bypass',
 };
