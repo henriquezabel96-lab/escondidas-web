@@ -11,6 +11,7 @@ const CABECERAS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Panel': 'publicado', // para saber de dónde salió la página
 };
 
 async function publicado(nombre) {
@@ -31,6 +32,7 @@ async function generada(ctx) {
   const h = new Headers(r.headers);
   h.set('Netlify-CDN-Cache-Control', 'public, max-age=120, stale-while-revalidate=60');
   h.set('Netlify-Cache-Tag', 'sitio');
+  h.set('X-Panel', 'base');
   return new Response(r.body, { status: r.status, headers: h });
 }
 
