@@ -10,7 +10,12 @@ pendientes: `BORRADOR=1 node build.mjs`.
 
 ## Lo que falta de verdad (bloquea a un cliente)
 
+### Panel de ofertas (29 dic)
+- [ ] Crear `PANEL_CLAVE` en Netlify (ver README, "Panel de ofertas")
+- [ ] Probar la lectura con varios flyers reales y comparar los precios
+
 ### Arma tu viaje (5 dic)
+- [ ] Antes de crear `HOJA_BLOQUEOS_ID`: esa hoja se revisa cada 4 horas y cada cambio publica la web de nuevo (15 créditos de Netlify). Bajarle la frecuencia o pasarla también a Blobs
 - [ ] Crear el secreto `HOJA_BLOQUEOS_ID` en GitHub (ver README, "Arma tu viaje"). Sin eso, las fechas no se actualizan solas: la web se queda con las del 5 de diciembre
 - [ ] Confirmar la lista de excursiones que se ofrecen por zona (`viaje.actividades` en `contenido/datos.mjs`). Hoy son sugerencias que se cotizan
 - [ ] Confirmar las ciudades de salida del transporte (`viaje.transporte`)

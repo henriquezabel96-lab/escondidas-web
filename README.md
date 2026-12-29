@@ -13,6 +13,7 @@ Sitio estático para Netlify: 19 páginas (Fase 1 + Fase 2), formularios con Net
 | `dist/` | El sitio listo para subir (se crea con `node build.mjs`). |
 | `plantilla-hoja/` | Las 3 pestañas de la hoja de Google, en CSV, para importarlas. |
 | `PENDIENTES.md` | Lista de datos que faltan por confirmar con la agencia. |
+| `netlify/` | Panel de ofertas: funciones y páginas en vivo. |
 | `herramientas/` | Scripts internos: fotos, video, capturas, pruebas e imágenes para compartir. |
 
 ## Páginas
@@ -82,7 +83,24 @@ Todos tienen un campo trampa contra spam (honeypot). Netlify además filtra el s
 | `/wa` y `/whatsapp` | El chat de WhatsApp |
 | `/ig` y `/instagram` | El perfil de Instagram |
 
+## Panel de ofertas (`/panel/`)
+
+La secretaria suelta un flyer, un PDF o un mensaje de WhatsApp, revisa lo que se leyó y publica. También cambia, esconde y quita hoteles, day pass, excursiones, paquetes y cruceros. Cada cambio queda en el historial y se puede deshacer.
+
+**Para encenderlo (una vez):** en Netlify → **Project configuration → Environment variables**, crear `PANEL_CLAVE` (mínimo 10 caracteres, marcada como secreta) y volver a publicar. Cambiar la clave cierra todas las sesiones.
+
+**Cómo funciona**
+- Lo publicado se guarda en Netlify Blobs (`panel` en la web real, `panel-prueba` en las vistas previas). `netlify/edge-functions/sitio.mjs` arma las páginas con eso, así que publicar **no gasta un deploy**.
+- Mientras nadie publique desde el panel, o si algo falla, se sirven las páginas generadas con `contenido/datos.mjs`.
+- **Desde la primera publicación manda el panel**: los cambios a hoteles, excursiones, paquetes y cruceros en `contenido/datos.mjs` ya no se ven en la web. El resto (contacto, políticas, diseño) sí.
+- La lectura usa Netlify AI Gateway (la clave la pone Netlify; necesita un plan de créditos y al menos un deploy de producción). Lee cada flyer dos veces y avisa si no coinciden. Tope: 200 lecturas al mes (`PANEL_LECTURAS_MES`); cada página cuenta 1 y la lectura con más cuidado cuenta 10.
+- Reglas de publicación: `contenido/validar.mjs`. Bloquea teléfonos, correos y enlaces que no sean de la agencia.
+
+**Probarlo en local:** `node build.mjs && node herramientas/servidor-panel.mjs` (clave: `clave-de-prueba`, con un lector de mentira). Prueba completa: `node herramientas/prueba-panel.mjs`.
+
 ## Cambiar contenido
+
+> Los precios y ofertas se cambian en el panel. Esto es para lo demás.
 
 1. Edita `contenido/datos.mjs`.
 2. Ejecuta `node build.mjs`.

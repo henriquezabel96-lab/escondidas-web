@@ -1,13 +1,12 @@
 // Utilidades y piezas pequeñas compartidas por todas las páginas.
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Sin `node:fs`: estas plantillas también corren en Netlify Edge (ver netlify/edge-functions/sitio.mjs).
 import { sitio, fotos } from '../contenido/datos.mjs';
+import manifest from '../public/img/f/manifest.json' with { type: 'json' };
 
-const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-export const manifest = JSON.parse(fs.readFileSync(path.join(RAIZ, 'public/img/f/manifest.json'), 'utf8'));
+export { manifest };
+const entorno = globalThis.process?.env ?? {};
 // BORRADOR=0 node build.mjs genera la versión final sin tocar datos.mjs (para revisar).
-export const BORRADOR = process.env.BORRADOR ? process.env.BORRADOR === '1' : sitio.borrador;
+export const BORRADOR = entorno.BORRADOR ? entorno.BORRADOR === '1' : sitio.borrador;
 
 // ── Texto ────────────────────────────────────────────────────────────────────
 export const esc = (s) =>
@@ -136,17 +135,19 @@ export const icono = (n, clase = '') =>
   `<svg class="i${clase ? ' ' + clase : ''}" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#${n}"/></svg>`;
 
 // ── Fotos responsivas ────────────────────────────────────────────────────────
+// Las fotos que sube la secretaria viven aparte (`base: '/oferta-img/'`).
+const carpeta = (m) => m.base || '/img/f/';
 export function foto(slug, { sizes = '100vw', clase = '', carga = 'lazy', prioridad = false, pos = null, alt = null } = {}) {
   const m = manifest[slug];
   if (!m) throw new Error(`Foto no encontrada en el manifest: ${slug}`);
   const info = fotos[slug] || {};
-  const srcset = m.anchos.map((a) => `/img/f/${slug}-${a}.webp ${a}w`).join(', ');
+  const srcset = m.anchos.map((a) => `${carpeta(m)}${slug}-${a}.webp ${a}w`).join(', ');
   const def = m.anchos.find((a) => a >= 800) || m.anchos[m.anchos.length - 1];
   const foco = pos ?? info.foco ?? null; // punto de interés por defecto de cada foto
   const estilo = [`background-color:${m.color}`, foco ? `object-position:${foco}` : ''].filter(Boolean).join(';');
   return `<img${attr({
     class: clase || undefined,
-    src: `/img/f/${slug}-${def}.webp`,
+    src: `${carpeta(m)}${slug}-${def}.webp`,
     srcset,
     sizes,
     width: m.w,
@@ -161,7 +162,7 @@ export function foto(slug, { sizes = '100vw', clase = '', carga = 'lazy', priori
 export const fotoUrl = (slug, ancho = 1200) => {
   const m = manifest[slug];
   const a = m.anchos.find((x) => x >= ancho) || m.anchos[m.anchos.length - 1];
-  return `/img/f/${slug}-${a}.webp`;
+  return `${carpeta(m)}${slug}-${a}.webp`;
 };
 
 // ── Botones ──────────────────────────────────────────────────────────────────

@@ -5,4 +5,9 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
+
+# Panel de ofertas (/panel/): ver README, "Panel de ofertas"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -1,14 +1,11 @@
 // Arma tu viaje: destino → personas → fecha → hotel → día por día → enviar.
 // Las fechas y precios vienen de contenido/bloqueos.json (hoja del mayorista, ver README).
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import bloqueos from '../contenido/bloqueos.json' with { type: 'json' };
 import { zonas, viaje } from '../contenido/datos.mjs';
 import { pagina, migas } from './base.mjs';
 import { esc, icono, wa, telPrincipal } from './ui.mjs';
 import { formInicio, campo, contador, panelEnviado, cierre } from './componentes.mjs';
 
-const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const MARGEN_DIAS = 2; // igual que herramientas/bloqueos.py: la agencia necesita tiempo para reservar
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -29,13 +26,7 @@ export function desde(iso, dias) {
   return d.toISOString().slice(0, 10);
 }
 
-export function leerBloqueos(archivo = path.join(RAIZ, 'contenido/bloqueos.json'), hoy = hoyRD()) {
-  let d = { bloques: [], hoteles: {}, actualizado: null };
-  try {
-    d = JSON.parse(fs.readFileSync(archivo, 'utf8'));
-  } catch {
-    return d;
-  }
+export function leerBloqueos(d = bloqueos, hoy = hoyRD()) {
   const corte = desde(hoy, MARGEN_DIAS);
   const ids = new Set(zonas.map((z) => z.id));
   const bloques = (d.bloques || []).filter((b) => b.entrada >= corte && d.hoteles[b.hotel] && ids.has(d.hoteles[b.hotel].zona));

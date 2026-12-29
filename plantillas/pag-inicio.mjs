@@ -1,11 +1,11 @@
 // Página de inicio
-import { sitio, excursiones, hoteles, zonas, cruceros, otrosServicios, faqGeneral, testimonios, secciones } from '../contenido/datos.mjs';
+import { sitio, excursiones, hoteles, zonas, cruceros, otrosServicios, faqGeneral, testimonios, secciones, proximaSalida } from '../contenido/datos.mjs';
 import { pagina, agenciaLD } from './base.mjs';
 import { esc, icono, foto, boton, botonWa, wa, ig, ph, rd, fechaLarga, fechaTablero, visible, hay, BORRADOR } from './ui.mjs';
 import { cabeza, tablero, boletos, cuenta, pasos, faq, cierre, credito, tarjetaHotel, flap, enlaceFlecha } from './componentes.mjs';
 
 export function inicio() {
-  const mac = excursiones.find((e) => e.slug === 'macao');
+  const mac = proximaSalida(); // la salida que se anuncia en la portada
   const f = fechaTablero(mac.fecha);
   const crucero = cruceros[0];
   const preguntas = faq(faqGeneral, { id: 'preguntas-inicio' });
@@ -26,15 +26,15 @@ export function inicio() {
     <h1 class="t-display" id="portada-t">Lo mejor de RD está escondido. Vamos a buscarlo.</h1>
     <p class="portada__sub">Excursiones en grupo desde Santiago y Puerto Plata, resorts todo incluido y cruceros. Separas con poco y pagas el resto en partes.</p>
     <div class="acciones">
-      ${boton('Separar mi cupo para Macao', '/reservar/?excursion=macao', { estilo: 'arena', clase: 'btn--grande' })}
+      ${boton(`Separar mi cupo para ${mac.nombreCorto || mac.nombre}`, `/reservar/?excursion=${mac.slug}`, { estilo: 'arena', clase: 'btn--grande' })}
       ${botonWa('Escribir por WhatsApp', 'Hola, quiero información de un viaje.', { estilo: 'borde', clase: 'btn--grande' })}
     </div>
   </div>
   <div class="proxima">
-    <a class="cont proxima__enlace" href="/excursiones/macao/">
+    <a class="cont proxima__enlace" href="/excursiones/${mac.slug}/">
       <span class="proxima__fecha"><span class="proxima__eti">Próxima salida</span>${flap(`${f.dia} ${f.fecha}`, { clase: 'flap--grande', animar: true })}</span>
       <span class="proxima__destino">${esc(mac.nombre)}</span>
-      <span class="proxima__precio"><span>Desde <strong data-dato="salidas:macao:precio_santiago" data-formato="rd">${rd(mac.salidas[0].precio)}</strong></span>${cuenta(mac.fecha, { hora: mac.horaCuenta })}</span>
+      <span class="proxima__precio"><span>Desde <strong data-dato="salidas:${mac.slug}:precio_santiago" data-formato="rd">${rd(mac.salidas[0].precio)}</strong></span>${cuenta(mac.fecha, { hora: mac.horaCuenta })}</span>
       <span class="proxima__ir">${icono('flecha')}<span class="sr">Ver la excursión</span></span>
     </a>
   </div>
@@ -68,7 +68,7 @@ export function inicio() {
         secciones.cruceros
           ? `<a class="mosaico__item mosaico__item--cru" href="/cruceros/">
         ${foto('costa-pacifica', { sizes: '(min-width: 900px) 40vw, 100vw', pos: '60% 50%' })}
-        <div class="mosaico__txt"><h3 class="mosaico__t">Cruceros</h3><p class="mosaico__d">Salidas en grupo, como el de Año Nuevo.</p><span class="mosaico__cta">Ver cruceros${icono('flecha')}</span></div>
+        <div class="mosaico__txt"><h3 class="mosaico__t">Cruceros</h3><p class="mosaico__d">Salidas en grupo y cotizaciones a tu medida.</p><span class="mosaico__cta">Ver cruceros${icono('flecha')}</span></div>
       </a>`
           : ''
       }
@@ -83,7 +83,7 @@ export function inicio() {
       <div class="mosaico__mas">
         <h3>También te cotizamos</h3>
         <div>
-          ${otrosServicios
+          ${otrosServicios()
             .map(
               (s) => `<a class="servicio-wa" href="${wa(s.mensaje)}" target="_blank" rel="noopener">${icono(s.icono)}<span><strong>${esc(s.nombre)}</strong><span>${esc(s.texto)}</span></span><span class="servicio-wa__ir">Cotizar${icono('whatsapp')}</span></a>`
             )
@@ -124,16 +124,16 @@ ${
   ${foto(crucero.foto, { sizes: '100vw', pos: '70% 50%' })}
   <div class="cont">
     <div class="banda__txt">
-      <h2 class="t-seccion" id="cru-t">Recibe el Año Nuevo en el mar</h2>
-      <p class="t-lead">A bordo del ${esc(crucero.barco)}, con el grupo de Escondidas: comidas, entretenimiento y fiesta de fin de año a bordo.</p>
+      <h2 class="t-seccion" id="cru-t">${esc(crucero.nombre)}</h2>
+      <p class="t-lead">A bordo del ${esc(crucero.barco)}, con el grupo de Escondidas. ${esc(crucero.resumen)}</p>
       <div class="chips">
         ${hay(crucero.fecha) || BORRADOR ? `<span class="chip">${icono('calendario')}${ph(crucero.fecha && fechaLarga(crucero.fecha), 'Fecha por confirmar')}</span>` : ''}
         ${hay(crucero.noches) || BORRADOR ? `<span class="chip">${icono('barco')}${hay(crucero.noches) ? `${crucero.noches} noches` : ph(null, 'Noches por confirmar')}</span>` : ''}
-        <span class="chip">${icono('maleta')}Pasaporte y visa de EE. UU. o Schengen</span>
+        ${crucero.requisitos?.[0] ? `<span class="chip">${icono('maleta')}${esc(crucero.requisitos.filter(Boolean).slice(0, 2).join(' · '))}</span>` : ''}
       </div>
       <div class="acciones">
         ${boton('Ver el crucero', `/cruceros/${crucero.slug}/`, { estilo: 'arena' })}
-        ${botonWa('Unirme al grupo', 'Hola, quiero unirme al grupo del crucero de Año Nuevo.', { estilo: 'borde' })}
+        ${botonWa('Unirme al grupo', `Hola, quiero unirme al grupo del ${crucero.nombre}.`, { estilo: 'borde' })}
       </div>
     </div>
   </div>

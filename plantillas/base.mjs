@@ -1,11 +1,13 @@
 // Estructura común: <head>, cabecera, menú, pie y botón flotante.
-import { sitio, secciones } from '../contenido/datos.mjs';
+import { sitio, secciones, excursiones, proximaSalida } from '../contenido/datos.mjs';
 import { esc, icono, ph, wa, ig, BORRADOR, telPrincipal } from './ui.mjs';
+import version from './version.json' with { type: 'json' };
 
-export const VERSION = Date.now().toString(36);
+// Huella de css y js: la calcula build.mjs y la usan igual el sitio generado y el servido en Edge.
+export const VERSION = version.v;
 const ANIO = new Date().getFullYear();
 
-export const NAV = [
+export const NAV = () => [
   { href: '/excursiones/', texto: 'Excursiones' },
   { href: '/hoteles/', texto: 'Hoteles' },
   { href: '/arma-tu-viaje/', texto: 'Arma tu viaje' },
@@ -29,7 +31,7 @@ function cabecera(ruta) {
   <div class="cab__barra">
     ${marca()}
     <nav class="cab__nav" aria-label="Principal">
-      <ul>${NAV.map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}</ul>
+      <ul>${NAV().map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}</ul>
     </nav>
     <a class="btn btn--arena btn--chico cab__cta" href="/reservar/">Reservar</a>
     <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-abrir>${icono('menu')}<span>Menú</span></button>
@@ -43,7 +45,7 @@ function cabecera(ruta) {
   <nav aria-label="Menú principal">
     <ul class="menu__lista">
       <li><a href="/"${ruta === '/' ? ' aria-current="page"' : ''}>Inicio</a></li>
-      ${NAV.map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}
+      ${NAV().map((n) => `<li><a href="${n.href}"${activo(ruta, n.href)}>${n.texto}</a></li>`).join('')}
     </ul>
   </nav>
   <div class="menu__pie">
@@ -54,6 +56,10 @@ function cabecera(ruta) {
 </div>`;
 }
 
+const enPie = () => {
+  const e = excursiones.find((x) => x.destacada) || proximaSalida();
+  return e ? `<li><a href="/excursiones/${e.slug}/">${esc(e.nombre)}</a></li>` : '';
+};
 function pie() {
   const d = sitio.direccion;
   return `<footer class="pie tema-noche">
@@ -72,7 +78,7 @@ function pie() {
       <h2 id="pie-explora">Explora</h2>
       <ul>
         <li><a href="/excursiones/">Excursiones</a></li>
-        <li><a href="/excursiones/macao/">Macao + Basílica de Higüey</a></li>
+        ${enPie()}
         <li><a href="/hoteles/">Hoteles y resorts</a></li>
         <li><a href="/arma-tu-viaje/">Arma tu viaje</a></li>
         ${secciones.paquetes ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}

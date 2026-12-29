@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de ofertas · Escondidas Multiservices</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/panel/panel.css">
+</head>
+<body>
+<div id="entrar" class="entrar" hidden>
+  <form class="entrar__caja" id="f-entrar">
+    <img src="/img/marca/emblema-circulo.svg" alt="" width="72" height="72">
+    <h1>Panel de ofertas</h1>
+    <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="given-name" maxlength="40" required></label>
+    <label class="campo"><span>Clave del panel</span><input name="clave" type="password" autocomplete="current-password" required></label>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn btn--pizarra" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <p class="prueba" id="prueba" hidden>Vista de prueba: lo que publiques aquí no sale en la página real.</p>
+  <header class="barra">
+    <a class="barra__marca" href="#inicio"><img src="/img/marca/emblema-circulo.svg" alt="" width="36" height="36"><span>Panel de ofertas</span></a>
+    <nav>
+      <a class="barra__link" href="/" target="_blank" rel="noopener">Ver la página</a>
+      <button class="barra__link" type="button" data-abrir="historial">Historial</button>
+      <button class="barra__link" type="button" id="salir">Salir</button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="soltar" id="soltar" aria-label="Subir ofertas">
+      <div class="soltar__txt">
+        <h1><span class="con-raton">Suelta</span><span class="con-dedo">Sube</span> aquí los flyers</h1>
+        <p>Imágenes o PDF, uno o varios a la vez. Los leo y te los dejo listos para revisar. Nada se publica sin tu visto bueno.</p>
+      </div>
+      <div class="soltar__btns">
+        <button class="btn btn--arena" type="button" id="elegir">Elegir archivos</button>
+        <button class="btn btn--linea" type="button" data-abrir="texto">Pegar mensaje de WhatsApp</button>
+      </div>
+      <input type="file" id="archivos" accept="image/*,application/pdf" multiple hidden>
+      <ul class="lecturas" id="lecturas" aria-live="polite"></ul>
+    </section>
+
+    <section class="cola" id="cola" hidden>
+      <h2>Por revisar</h2>
+      <div class="filas" id="cola-filas"></div>
+    </section>
+
+    <section class="publicado">
+      <div class="publicado__cab">
+        <h2>En la página</h2>
+        <button class="btn btn--pizarra btn--chico" type="button" id="agregar">Agregar a mano</button>
+      </div>
+      <div class="pestanas" role="tablist" id="pestanas"></div>
+      <div class="filas" id="filas"></div>
+      <details class="viejas" id="viejas" hidden><summary></summary><div class="filas"></div></details>
+    </section>
+  </main>
+
+  <main id="editor" hidden></main>
+</div>
+
+<dialog id="d-texto"><form method="dialog">
+  <h2>Pega el mensaje</h2>
+  <p class="nota">Copia el mensaje de WhatsApp completo, con hoteles, fechas y precios.</p>
+  <textarea id="t-texto" rows="12" aria-label="Mensaje de WhatsApp"></textarea>
+  <div class="acciones"><button class="btn btn--linea" value="no">Cancelar</button><button class="btn btn--pizarra" value="si">Leer mensaje</button></div>
+</form></dialog>
+
+<dialog id="d-historial"><form method="dialog">
+  <h2>Historial</h2>
+  <p class="nota">Cada cambio publicado queda guardado. Puedes volver a como estaba la página en cualquiera de estos momentos.</p>
+  <ul class="historial" id="l-historial"></ul>
+  <div class="acciones"><a class="btn btn--linea" href="/api/panel/respaldo" download>Descargar copia</a><button class="btn btn--pizarra" value="no">Cerrar</button></div>
+</form></dialog>
+
+<dialog id="d-confirmar"><form method="dialog">
+  <h2></h2><p></p>
+  <div class="acciones"><button class="btn btn--linea" value="no">Cancelar</button><button class="btn btn--pizarra" value="si"></button></div>
+</form></dialog>
+
+<dialog id="d-recorte" class="ancho"><form method="dialog">
+  <h2>Recorta la foto</h2>
+  <p class="nota">Mueve el cuadro a la parte sin textos ni logos. Arrastra la esquina para cambiar el tamaño.</p>
+  <div class="recorte" id="recorte"><img alt=""><div class="recorte__caja" tabindex="0" aria-label="Zona de la foto"><i></i></div></div>
+  <p class="aviso" id="recorte-aviso" hidden>Este pedazo es pequeño y saldrá borroso. Es mejor subir una foto del hotel.</p>
+  <div class="acciones"><button class="btn btn--linea" value="no">Cancelar</button><button class="btn btn--pizarra" value="si">Usar esta foto</button></div>
+</form></dialog>
+
+<dialog id="d-pagina" class="grande"><form method="dialog">
+  <div class="publicado__cab"><h2>Vista previa</h2><button class="btn btn--pizarra btn--chico" value="no">Cerrar</button></div>
+  <iframe title="Vista previa de la página" sandbox="allow-same-origin"></iframe>
+</form></dialog>
+
+<div class="suelta" id="suelta" hidden><p>Suelta para leer</p></div>
+<div class="tostada" id="tostada" role="status" hidden></div>
+<script type="module" src="/panel/panel.js"></script>
+</body>
+</html>
