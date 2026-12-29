@@ -3,18 +3,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitio, excursiones, hoteles, hotelesRetirados, cruceros, secciones } from './contenido/datos.mjs';
-import { sprite, BORRADOR, visible } from './plantillas/ui.mjs';
-import { inicio } from './plantillas/pag-inicio.mjs';
-import { listado as excursionesListado, detalle as excursionDetalle, ficha as excursionFicha, ics } from './plantillas/pag-excursiones.mjs';
-import { reservar } from './plantillas/pag-reservar.mjs';
-import { listado as hotelesListado, ficha as hotelFicha } from './plantillas/pag-hoteles.mjs';
-import { paginaPaquetes, paginaCruceros, detalleCrucero } from './plantillas/pag-viajes.mjs';
-import { armaTuViaje } from './plantillas/pag-viaje.mjs';
-import { comoReservar, contacto, terminos, privacidad, creditos, gracias, noEncontrada } from './plantillas/pag-info.mjs';
+import crypto from 'node:crypto';
+import { sitio, hoteles, hotelesRetirados, secciones } from './contenido/datos.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const DIST = process.env.DIST || path.join(RAIZ, 'dist');
+
+// Huella de los estilos y scripts, para que el navegador pida la versión nueva cuando cambian.
+// Se escribe antes de cargar las plantillas porque ellas (y la función Edge) la leen de aquí.
+const huella = crypto.createHash('sha256');
+for (const f of ['public/css/estilos.css', 'public/js/app.js', 'public/js/viaje.js']) huella.update(fs.readFileSync(path.join(RAIZ, f)));
+const V = huella.digest('hex').slice(0, 8);
+fs.writeFileSync(path.join(RAIZ, 'plantillas/version.json'), JSON.stringify({ v: V }) + '\n');
+const { sprite, BORRADOR } = await import('./plantillas/ui.mjs');
+const { rutas, calendarios, mapaDelSitio } = await import('./plantillas/rutas.mjs');
+const { creditos, gracias, noEncontrada } = await import('./plantillas/pag-info.mjs');
+const { paginaPaquetes, paginaCruceros, formCrucero } = await import('./plantillas/pag-viajes.mjs');
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.cpSync(path.join(RAIZ, 'public'), DIST, { recursive: true });
@@ -29,27 +33,10 @@ function escribir(ruta, html, { mapa = true, prioridad = '0.6' } = {}) {
   if (mapa) paginas.push({ ruta, prioridad });
 }
 
-escribir('/', inicio(), { prioridad: '1.0' });
-escribir('/excursiones/', excursionesListado(), { prioridad: '0.9' });
-for (const e of excursiones.filter(visible)) {
-  escribir(`/excursiones/${e.slug}/`, e.detalle === false ? excursionFicha(e) : excursionDetalle(e), { prioridad: e.estado === 'activa' ? '0.9' : '0.7' });
-  if (e.fecha) fs.writeFileSync(path.join(DIST, `excursiones/${e.slug}/${e.slug}.ics`), ics(e));
-}
-escribir('/reservar/', reservar(), { prioridad: '0.8' });
 const choque = hotelesRetirados.filter((r) => hoteles.some((h) => h.slug === r));
 if (choque.length) throw new Error(`Hoteles retirados que siguen publicados: ${choque.join(', ')}`);
-escribir('/hoteles/', hotelesListado(), { prioridad: '0.8' });
-for (const h of hoteles) escribir(`/hoteles/${h.slug}/`, hotelFicha(h), { prioridad: '0.7' });
-escribir('/arma-tu-viaje/', armaTuViaje(), { prioridad: '0.8' });
-if (secciones.paquetes) escribir('/paquetes/', paginaPaquetes(), { prioridad: '0.7' });
-if (secciones.cruceros) {
-  escribir('/cruceros/', paginaCruceros(), { prioridad: '0.7' });
-  for (const c of cruceros) escribir(`/cruceros/${c.slug}/`, detalleCrucero(c), { prioridad: '0.7' });
-}
-escribir('/como-reservar/', comoReservar(), { prioridad: '0.7' });
-escribir('/contacto/', contacto(), { prioridad: '0.7' });
-escribir('/terminos/', terminos(), { prioridad: '0.3' });
-escribir('/privacidad/', privacidad(), { prioridad: '0.3' });
+for (const [ruta, { html, prioridad }] of rutas()) escribir(ruta, html(), { prioridad });
+for (const [ruta, texto] of calendarios()) fs.writeFileSync(path.join(DIST, ruta), texto());
 escribir('/gracias/', gracias(), { mapa: false });
 escribir('/404.html', noEncontrada(), { mapa: false });
 
@@ -118,6 +105,11 @@ fs.writeFileSync(
   Cache-Control: public, max-age=604800
 /video/*
   Cache-Control: public, max-age=604800
+/panel/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+/formularios.html
+  X-Robots-Tag: noindex
 `
 );
 
@@ -128,15 +120,17 @@ fs.writeFileSync(
     : `User-agent: *\nAllow: /\n\nSitemap: ${sitio.url}/sitemap.xml\n`
 );
 
-const hoy = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(
-  path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paginas.map((p) => `  <url><loc>${sitio.url}${p.ruta}</loc><lastmod>${hoy}</lastmod><priority>${p.prioridad}</priority></url>`).join('\n')}
-</urlset>
-`
-);
+// El panel avisa con las mismas reglas que usa el servidor
+fs.copyFileSync(path.join(RAIZ, 'contenido/validar.mjs'), path.join(DIST, 'panel/validar.mjs'));
+
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), mapaDelSitio(paginas));
+
+// Netlify solo recibe los formularios que ve en el HTML generado. Las secciones de paquetes y cruceros
+// las puede encender el panel sin regenerar el sitio, así que sus formularios se declaran aquí.
+const formularios = [paginaPaquetes(), paginaCruceros(), formCrucero({ grupo: { nombre: '', barco: '' } })]
+  .join('\n')
+  .match(/<form[\s\S]*?<\/form>/g);
+fs.writeFileSync(path.join(DIST, 'formularios.html'), `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Formularios</title></head><body hidden>${formularios.join('\n')}</body></html>`);
 
 fs.writeFileSync(
   path.join(DIST, 'manifest.webmanifest'),

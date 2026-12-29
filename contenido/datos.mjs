@@ -282,6 +282,12 @@ export const excursiones = [
   },
 ];
 
+// La próxima salida con fecha: es la que se anuncia en la portada.
+export function proximaSalida(hoy = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10)) {
+  const activas = excursiones.filter((e) => e.estado === 'activa' && e.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  return activas.find((e) => e.fecha >= hoy) || activas[activas.length - 1];
+}
+
 // ─── HOTELES ─────────────────────────────────────────────────────────────────
 // Plantilla para un hotel con ficha completa y precio propio (hoy no hay ninguno publicado).
 const hotelBase = {
@@ -794,7 +800,8 @@ export const cruceros = [
 ];
 
 // ─── OTROS SERVICIOS (se cotizan por WhatsApp; páginas en la Fase 3) ─────────
-export const otrosServicios = [
+// Es una función porque el panel de ofertas puede encender la sección de cruceros sin regenerar el sitio.
+export const otrosServicios = () => [
   // Mientras la sección de cruceros está apagada, se cotizan por aquí.
   ...(secciones.cruceros
     ? []

@@ -15,7 +15,7 @@ for (const f of htmls) {
   for (const m of html.matchAll(/\s(?:href|src|srcset|data-src-h|data-src-v)="([^"]+)"/g)) {
     for (let u of m[1].split(',').map((x) => x.trim().split(' ')[0])) {
       u = u.replace(/&amp;/g, '&');
-      if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
+      if (/^(https?:|mailto:|tel:|data:|\/api\/)/.test(u)) continue;
       total++;
       const [base, frag] = u.split('#');
       const ruta = (base || aqui).split('?')[0];

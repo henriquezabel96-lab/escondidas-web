@@ -4,6 +4,8 @@ import { pagina, migas } from './base.mjs';
 import { esc, icono, foto, boton, botonWa, ph, usd, rd, hay, visible, fechaLarga, BORRADOR } from './ui.mjs';
 import { cabeza, cierre, credito, pasos, formInicio, campo, contador, opcionesTarjeta, panelEnviado } from './componentes.mjs';
 
+const precio = (x, v) => (x.moneda === 'RD$' ? rd(v) : usd(v));
+
 const CAMPOS_CONTACTO = () => `<div class="fila-campos">
   ${campo({ nombre: 'nombre', etiqueta: 'Tu nombre', requerido: true, autocomplete: 'name', error: 'Escribe tu nombre.' })}
   ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 \\(\\)+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
@@ -59,13 +61,14 @@ ${
     <h2 class="sr" id="paq-t">Paquetes</h2>
     <div class="paquetes">${lista
       .map(
-        (p) => `<article class="paquete">
+        (p) => `<article class="paquete"${p.vence ? ` data-vence="${p.vence}"` : ''}>
         <div class="paquete__media${p.foto ? '' : ' paquete__media--tipo'}">${p.foto ? foto(p.foto, { sizes: '(min-width: 860px) 30vw, 92vw' }) : `<span>${esc(p.nombre)}</span>`}</div>
         <div class="paquete__txt">
           <span class="paquete__pais">${esc(p.pais)}${p.pendiente && BORRADOR ? ' · ejemplo' : ''}</span>
           <h3>${esc(p.nombre)}</h3>
           <p>${esc(p.texto)}</p>
-          <p>${hay(p.noches) ? `${p.noches} noches` : ph(null, 'Noches')} · ${hay(p.desde) ? `Desde <strong>${usd(p.desde)}</strong>` : ph(null, 'Precio desde')}</p>
+          ${p.incluye?.length ? `<ul class="lista-check">${p.incluye.map((x) => `<li>${icono('check')}<span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
+          <p>${hay(p.noches) ? `${p.noches} noches` : ph(null, 'Noches')} · ${hay(p.desde) ? `Desde <strong>${p.moneda === 'RD$' ? rd(p.desde) : usd(p.desde)}</strong>${p.unidad ? ` ${esc(p.unidad)}` : ''}` : ph(null, 'Precio desde')}</p>
           <a class="enlace" href="${`https://wa.me/${sitio.whatsapp[0].numero}?text=${encodeURIComponent(`Hola, quiero información del paquete ${p.nombre} (${p.pais}).`)}`}" target="_blank" rel="noopener">Pedir información</a>
         </div>
       </article>`
@@ -102,13 +105,13 @@ ${cierre()}`;
     titulo: 'Paquetes de viaje con vuelo y hotel',
     descripcion: 'Paquetes con vuelo, hotel y traslados dentro y fuera de República Dominicana. Cotiza gratis y paga en cuotas con Escondidas Multiservices.',
     cuerpo,
-    og: '/img/og/paquetes.jpg',
+    og: '/img/og/inicio.jpg',
     jsonld: [m.ld],
   });
 }
 
 // ── Cruceros ─────────────────────────────────────────────────────────────────
-function formCrucero({ grupo = null } = {}) {
+export function formCrucero({ grupo = null } = {}) {
   const nombre = grupo ? 'crucero-grupo' : 'cotizacion-crucero';
   return `${formInicio(nombre, { clase: 'tarjeta-form', extra: { id: grupo ? 'unirme' : 'cotizar', 'data-wa': grupo ? 'crucero-grupo' : 'crucero' } })}
     <h2 class="tarjeta-form__t">${grupo ? 'Únete al grupo' : 'Cotiza otro crucero'}</h2>
@@ -133,7 +136,6 @@ function formCrucero({ grupo = null } = {}) {
 
 export function paginaCruceros() {
   const m = migas([{ texto: 'Inicio', href: '/' }, { texto: 'Cruceros', href: '/cruceros/' }]);
-  const c = cruceros[0];
   const cuerpo = `
 <section class="cabecera-pag tema-claro">
   <div class="cont">
@@ -145,18 +147,23 @@ export function paginaCruceros() {
 
 <section class="seccion seccion--arriba-0 tema-claro" aria-labelledby="grupo-t">
   <div class="cont">
-    <article class="tarjeta-exc tarjeta-exc--activa">
+    <h2 class="sr" id="grupo-t">Cruceros en grupo</h2>
+    ${cruceros
+      .map(
+        (c) => `<article class="tarjeta-exc tarjeta-exc--activa">
       <a class="tarjeta-exc__enlace" href="/cruceros/${c.slug}/">
         <div class="tarjeta-exc__media">${foto(c.foto, { sizes: '(min-width: 1000px) 60vw, 100vw', pos: '65% 50%' })}</div>
         <div class="tarjeta-exc__txt">
           <span class="tarjeta-exc__fecha">Crucero en grupo${c.fecha ? `, ${esc(fechaLarga(c.fecha))}` : ', fecha por confirmar'}</span>
-          <h2 class="tarjeta-exc__nombre" id="grupo-t">${esc(c.nombre)}</h2>
+          <h3 class="tarjeta-exc__nombre">${esc(c.nombre)}</h3>
           <p>${esc(c.resumen)}</p>
           <span class="tarjeta-exc__pie"><span>${esc(c.barco)}</span><span class="tarjeta-exc__cta">Ver el crucero${icono('flecha')}</span></span>
         </div>
       </a>
     </article>
-    ${credito(c.foto)}
+    ${credito(c.foto)}`
+      )
+      .join('')}
   </div>
 </section>
 
@@ -170,7 +177,7 @@ ${cierre()}`;
   return pagina({
     ruta: '/cruceros/',
     titulo: 'Cruceros en grupo',
-    descripcion: 'Cruceros en grupo con Escondidas, como el de Año Nuevo en el Costa Pacifica, y cotizaciones de cruceros a tu medida. Paga en cuotas.',
+    descripcion: 'Cruceros en grupo con Escondidas y cotizaciones de cruceros a tu medida. Paga en cuotas.',
     cuerpo,
     og: '/img/og/cruceros.jpg',
     jsonld: [m.ld],
@@ -207,22 +214,22 @@ export function detalleCrucero(c) {
   ${credito(c.foto)}
 </section>
 
-<section class="seccion tema-claro" aria-labelledby="iti-t">
+${dias.length ? `<section class="seccion tema-claro" aria-labelledby="iti-t">
   <div class="cont dos-col">
     ${cabeza({ titulo: 'Día por día', id: 'iti-t', texto: 'Itinerario del grupo. Te confirmamos los puertos y horarios exactos al separar.' })}
     <ol class="itinerario">${dias
       .map((d) => `<li><span class="itinerario__hora">${esc(d.dia)}</span><span class="itinerario__t">${hay(d.titulo) ? esc(d.titulo) : ph(null, d.pendiente)}</span></li>`)
       .join('')}</ol>
   </div>
-</section>
+</section>` : ''}
 
 <section class="seccion tema-oscuro" aria-labelledby="cab-t">
   <div class="cont">
-    ${cabeza({ titulo: 'Elige tu cabina', id: 'cab-t', texto: `Precio por persona en cabina doble. Separa con ${hay(c.deposito) ? usd(c.deposito) : 'un depósito'} y paga en cuotas.` })}
+    ${cabeza({ titulo: 'Elige tu cabina', id: 'cab-t', texto: `Precio por persona en cabina doble. Separa con ${hay(c.deposito) ? precio(c, c.deposito) : 'un depósito'} y paga en cuotas.` })}
     <div class="cabinas">${c.cabinas
       .map(
         (k) => `<div class="boleto">
-        <div class="boleto__cuerpo"><span class="boleto__label">Cabina</span><span class="boleto__ciudad">${esc(k.nombre)}</span><span class="boleto__nota">${esc(k.texto)}</span><span class="boleto__precio" data-dato="cruceros:${c.slug}:${k.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}_usd" data-formato="usd">${hay(k.precio) ? usd(k.precio) : BORRADOR ? ph(null, 'US$ por persona') : 'Consultar'}</span></div>
+        <div class="boleto__cuerpo"><span class="boleto__label">Cabina</span><span class="boleto__ciudad">${esc(k.nombre)}</span><span class="boleto__nota">${esc(k.texto)}</span><span class="boleto__precio" data-dato="cruceros:${c.slug}:${k.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}_usd" data-formato="usd">${hay(k.precio) ? precio(c, k.precio) : BORRADOR ? ph(null, 'US$ por persona') : 'Consultar'}</span></div>
         <div class="boleto__talon"><a class="boleto__btn" href="#unirme" data-cabina="${esc(k.nombre)}">Quiero ${k.nombre.toLowerCase() === 'balcón' ? 'balcón' : 'cabina ' + k.nombre.toLowerCase()}</a></div>
       </div>`
       )

@@ -1,10 +1,10 @@
 // Páginas de información: cómo reservar, contacto, legales, créditos, gracias, 404
-import { sitio, faqGeneral, fotos, excursiones, secciones } from '../contenido/datos.mjs';
+import { sitio, faqGeneral, fotos, excursiones, secciones, proximaSalida } from '../contenido/datos.mjs';
 import { pagina, migas, agenciaLD } from './base.mjs';
 import { esc, icono, foto, boton, botonWa, ph, rd, hay, wa, ig, mapaUrl, manifest, fechaLarga, BORRADOR } from './ui.mjs';
 import { cabeza, cierre, pasos, faq, formInicio, campo, panelEnviado, buenoSaber } from './componentes.mjs';
 
-const mac = excursiones.find((e) => e.slug === 'macao');
+const proxima = proximaSalida;
 
 export function comoReservar() {
   const m = migas([{ texto: 'Inicio', href: '/' }, { texto: 'Cómo reservar', href: '/como-reservar/' }]);
@@ -30,7 +30,7 @@ export function comoReservar() {
 </section>
 
 <section class="seccion seccion--arriba-0 tema-claro" aria-labelledby="pasos-t">
-  <div class="cont"><h2 class="sr" id="pasos-t">Pasos para reservar</h2>${pasos({ deposito: mac.deposito, conEnlace: false })}</div>
+  <div class="cont"><h2 class="sr" id="pasos-t">Pasos para reservar</h2>${pasos({ deposito: proxima().deposito, conEnlace: false })}</div>
 </section>
 
 <section class="seccion tema-bruma" id="pagos" aria-labelledby="pagos-t">
@@ -114,7 +114,7 @@ export function contacto() {
         ${campo({ tipo: 'tel', nombre: 'whatsapp', etiqueta: 'Tu WhatsApp', requerido: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '809 000 0000', patron: '[0-9 \\(\\)+\\-]{10,}', error: 'Escribe un número de 10 dígitos, por ejemplo 809 555 1234.' })}
         ${campo({ tipo: 'email', nombre: 'correo', etiqueta: 'Tu correo', autocomplete: 'email', error: 'Revisa el correo, parece incompleto.' })}
       </div>
-      ${campo({ tipo: 'select', nombre: 'interes', etiqueta: '¿Qué te interesa?', opciones: ['Excursión a Macao', 'Otra excursión', 'Hotel o resort', ...(secciones.paquetes ? ['Paquete de viaje'] : []), 'Crucero', 'Boleto aéreo', 'Rent car', 'Seguro de viaje', 'Otra cosa'] })}
+      ${campo({ tipo: 'select', nombre: 'interes', etiqueta: '¿Qué te interesa?', opciones: [`Excursión a ${proxima().nombreCorto || proxima().nombre}`, 'Otra excursión', 'Hotel o resort', ...(secciones.paquetes ? ['Paquete de viaje'] : []), 'Crucero', 'Boleto aéreo', 'Rent car', 'Seguro de viaje', 'Otra cosa'] })}
       ${campo({ tipo: 'textarea', nombre: 'mensaje', etiqueta: 'Mensaje', requerido: true, filas: 5, placeholder: 'Destino, fechas, cuántos van…', error: 'Escribe tu mensaje.' })}
       <button class="btn btn--pizarra" type="submit">${icono('whatsapp')}<span>Enviar mensaje</span></button>
       ${panelEnviado({ titulo: 'Recibimos tu mensaje', texto: 'Te escribimos por WhatsApp en horario de oficina. Si quieres adelantar, envíanos el mensaje ya armado:' })}
@@ -154,10 +154,10 @@ export function terminos() {
   };
   const s = `
 <h2>Reservas y depósito</h2>
-<p>Para separar un cupo en una excursión se paga un depósito por persona (en la excursión a Macao, ${rd(mac.deposito)}). El cupo queda a nombre de la persona cuando la agencia confirma el pago y envía el comprobante.</p>
+<p>Para separar un cupo en una excursión se paga un depósito por persona (en la excursión a ${esc(proxima().nombreCorto || proxima().nombre)}, ${rd(proxima().deposito)}). El cupo queda a nombre de la persona cuando la agencia confirma el pago y envía el comprobante.</p>
 ${hay(p.deposito) || BORRADOR ? `<p>${ph(p.deposito, 'Si el depósito se devuelve y en qué casos')}</p>` : ''}
 <h2>Pagos en partes</h2>
-<p>El resto del precio se puede pagar en partes. El total debe estar completo antes de la fecha del viaje. ${ph(mac.fechaLimitePago && `Para la excursión a Macao, la fecha límite es el ${fechaLarga(mac.fechaLimitePago)}.`, 'Fecha límite para completar el pago')}</p>
+<p>El resto del precio se puede pagar en partes. El total debe estar completo antes de la fecha del viaje. ${ph(proxima().fechaLimitePago && `Para la excursión a ${proxima().nombreCorto || proxima().nombre}, la fecha límite es el ${fechaLarga(proxima().fechaLimitePago)}.`, 'Fecha límite para completar el pago')}</p>
 ${sec('Cambios y cancelaciones', ph(p.cambios, 'Cambios de nombre o de fecha'), ph(p.cancelacionAgencia, 'Qué pasa si la agencia cancela o cambia la fecha'))}
 ${sec('Niños y menores de edad', ph(p.menores, 'Edades, precios y si deben ir acompañados'))}
 ${sec('Clima y causas de fuerza mayor', ph(p.clima, 'Qué pasa si hay mal tiempo o un evento fuera del control de la agencia'))}

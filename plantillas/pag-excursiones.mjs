@@ -31,6 +31,16 @@ export function formAvisame({ destino = '' } = {}) {
   </form>`;
 }
 
+// ", de enero a julio de 2027": sale de las fechas publicadas
+function rangoSalidas(lista) {
+  const f = lista.map((e) => e.fecha || e.fechaOrden).filter(Boolean).sort();
+  if (!f.length) return '';
+  const mes = (iso) => fechaLarga(iso, { anio: false }).split(' de ')[1];
+  const [a, b] = [f[0], f[f.length - 1]], [ya, yb] = [a.slice(0, 4), b.slice(0, 4)];
+  if (a.slice(0, 7) === b.slice(0, 7)) return `, en ${mes(a)} de ${ya}`;
+  return ya === yb ? `, de ${mes(a)} a ${mes(b)} de ${ya}` : `, de ${mes(a)} de ${ya} a ${mes(b)} de ${yb}`;
+}
+
 export function listado() {
   const m = migas([{ texto: 'Inicio', href: '/' }, { texto: 'Excursiones', href: '/excursiones/' }]);
   const lista = excursiones.filter(visible);
@@ -39,7 +49,7 @@ export function listado() {
   <div class="cont">
     ${m.html}
     <h1 class="t-titulo">Excursiones en grupo desde Santiago y Puerto Plata</h1>
-    <p class="t-lead">Salidas de un día en grupo, de enero a julio de 2027. Separas tu cupo con un depósito y pagas el resto en partes.</p>
+    <p class="t-lead">Salidas de un día en grupo${rangoSalidas(lista)}. Separas tu cupo con un depósito y pagas el resto en partes.</p>
   </div>
 </section>
 
