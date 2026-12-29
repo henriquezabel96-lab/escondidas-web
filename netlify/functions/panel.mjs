@@ -20,6 +20,19 @@ const miniatura = (c, slug) => {
   return m ? `${m.base || '/img/f/'}${slug}-${m.anchos[0]}.webp` : null;
 };
 
+// Sin etiquetas: limpia todo el sitio, también las páginas generadas que Netlify guarda hasta un año
+async function limpiarCache() {
+  if (globalThis.__ALMACEN__) return;
+  for (let i = 0; i < 3; i++) {
+    try {
+      return await purgeCache();
+    } catch (e) {
+      console.error('purga', e.message);
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+}
+
 async function guardar(a, c, { que, quien }) {
   const version = Date.now();
   const nuevo = { ...c, version, publicado: new Date(version).toISOString() };
@@ -28,7 +41,7 @@ async function guardar(a, c, { que, quien }) {
   const h = [{ version, que, quien, fecha: nuevo.publicado }, ...((await leer(a, 'historial')) || [])];
   for (const v of h.slice(TTL_VERSIONES)) await a.delete(`version/${v.version}`);
   await a.setJSON('historial', h.slice(0, TTL_VERSIONES));
-  if (!globalThis.__ALMACEN__) await purgeCache({ tags: ['sitio'] }).catch((e) => console.error('purga', e.message));
+  await limpiarCache();
   return nuevo;
 }
 

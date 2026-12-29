@@ -23,9 +23,20 @@ async function publicado(nombre) {
   }
 }
 
+// La página ya generada, pero guardada solo un par de minutos: así lo primero que se publique se ve
+// aunque falle la limpieza del caché.
+async function generada(ctx) {
+  if (!ctx?.next) return undefined;
+  const r = await ctx.next();
+  const h = new Headers(r.headers);
+  h.set('Netlify-CDN-Cache-Control', 'public, max-age=120, stale-while-revalidate=60');
+  h.set('Netlify-Cache-Tag', 'sitio');
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 export default async (req, ctx) => {
   const c = await publicado(ctx?.deploy?.context === 'production' ? 'panel' : 'panel-prueba');
-  if (!c) return undefined;
+  if (!c) return generada(ctx);
 
   const url = new URL(req.url);
   let ruta = url.pathname;
